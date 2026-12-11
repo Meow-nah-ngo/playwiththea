@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Playfair+Display:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Base & Surfaces - สีครีมอุ่นจากพื้นหลังภาพและกระดาษสมุดโน้ต */
+  --background: #f8f5ef;
+  --foreground: #3a322d;
+  --card: #fdfbf7;
+  --card-foreground: #3a322d;
+  --surface-muted: #efe9de;
+
+  /* Primary & Accents - สีดึงมาจากเสื้อถัก กล้อง และลายไม้ */
+  --primary: #93a3bc;          /* Dusty Periwinkle Blue (สีเสื้อสเวตเตอร์) */
+  --primary-foreground: #ffffff;
+  --secondary: #e2b4b8;        /* Muted Pastel Pink (สีกล้องคอมแพคและสตรอว์เบอร์รี) */
+  --secondary-foreground: #3a322d;
+  --accent: #d4a373;           /* Warm Oak Wood & Basketball Terracotta */
+  --accent-foreground: #2c241e;
+
+  /* Earthy Neutrals & Borders - สีกางเกงคาร์โก้และเส้นหมึกวาดมือ */
+  --khaki: #c9bca9;            /* Cargo Pants Khaki */
+  --espresso: #5c4b41;         /* Iced Coffee & Loafers Dark Brown */
+  --border: #dfd6c7;           /* Soft Sketch Border */
+  --ring: #93a3bc;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-serif: "Instrument Serif", serif;
+  --font-newsreader: "Newsreader", serif;
+  --font-playfair: "Playfair Display", serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-khaki: var(--khaki);
+  --color-espresso: var(--espresso);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Custom Soft Shadows & Radius สไตล์ Journal / Sticker */
+  --radius-cozy: 1.25rem;
+  --shadow-cozy: 0 4px 20px -2px rgba(92, 75, 65, 0.08);
+  --shadow-sticker: 3px 3px 0px #dfd6c7;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), var(--font-serif), var(--font-newsreader), var(--font-playfair), sans-serif;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+}
