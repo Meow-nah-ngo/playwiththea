@@ -25,7 +25,7 @@ export default function InteractiveAvatar({
   const [hoveredAsset, setHoveredAsset] = useState<string | null>(null);
   const [swingingAsset, setSwingingAsset] = useState<string | null>(null);
 
-  // State สำหรับ Mini Speech Bubble (keychain, coffee, cake)
+  // State สำหรับ Mini Speech Bubble
   const [activeBubble, setActiveBubble] = useState<{
     id: string;
     text: string;
@@ -33,8 +33,50 @@ export default function InteractiveAvatar({
     left: string;
   } | null>(null);
 
-  // State สำหรับ Folder Peek Card (laptop, tablet, notebook, camera, books, basketball)
+  // State สำหรับ Folder Peek Card
   const [activeFolderId, setActiveFolderId] = useState<string | null>(null);
+
+  // ================= State สำหรับจับลาก & โยนกล่องความคิด ซ้าย-ขวา =================
+  const [thoughtSide, setThoughtSide] = useState<"right" | "left">("right");
+  const [isDraggingThought, setIsDraggingThought] = useState(false);
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+  const dragStartRef = useRef({ x: 0, y: 0 });
+
+  const handleThoughtPointerDown = (e: React.PointerEvent) => {
+    e.stopPropagation();
+    setIsDraggingThought(true);
+    dragStartRef.current = { x: e.clientX, y: e.clientY };
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  };
+
+  const handleThoughtPointerMove = (e: React.PointerEvent) => {
+    if (!isDraggingThought) return;
+    setDragOffset({
+      x: e.clientX - dragStartRef.current.x,
+      y: e.clientY - dragStartRef.current.y,
+    });
+  };
+
+  const handleThoughtPointerUp = (e: React.PointerEvent) => {
+    if (!isDraggingThought) return;
+    setIsDraggingThought(false);
+
+    // เช็กตำแหน่งที่ปล่อยเทียบกับเส้นกึ่งกลางของกรอบตัวละคร
+    if (containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+
+      if (e.clientX < centerX) {
+        setThoughtSide("left");
+      } else {
+        setThoughtSide("right");
+      }
+    }
+
+    // รีเซ็ตระยะลากเพื่อให้เด้งเข้าตำแหน่งฝั่งใหม่แบบนุ่มๆ
+    setDragOffset({ x: 0, y: 0 });
+  };
+  // =========================================================================
 
   useEffect(() => {
     return () => {
@@ -50,6 +92,17 @@ export default function InteractiveAvatar({
   ) => {
     playAssetSound(id);
 
+    // 0. คลิกตัวละคร -> เลื่อนลงหน้าโปรไฟล์ (#about)
+    if (id === "character") {
+      setActiveBubble(null);
+      setActiveFolderId(null);
+      const aboutSection = document.getElementById("about");
+      if (aboutSection) {
+        aboutSection.scrollIntoView();
+      }
+      return;
+    }
+
     // 1. พวงกุญแจ: แกว่งแรง
     if (behavior === "swing") {
       setSwingingAsset(id);
@@ -57,14 +110,14 @@ export default function InteractiveAvatar({
       swingTimerRef.current = setTimeout(() => setSwingingAsset(null), 1200);
     }
 
-    // 2. ถ้าเป็นของที่มี Folder Peek Card ให้เปิด/สลับการ์ดแฟ้ม
+    // 2. เปิด/สลับการ์ดแฟ้ม
     if (FOLDER_CARDS[id]) {
       setActiveBubble(null);
       setActiveFolderId((prev) => (prev === id ? null : id));
       return;
     }
 
-    // 3. ถ้าเป็นของที่มี Mini Speech Bubble (keychain, coffee, cake)
+    // 3. Mini Speech Bubble
     const lifestyle = LIFESTYLE_ITEMS[id];
     if (lifestyle?.type === "bubble" && lifestyle.messages && hitbox) {
       const candidates = lifestyle.messages.filter(
@@ -98,11 +151,11 @@ export default function InteractiveAvatar({
   const selectedFolder = activeFolderId ? FOLDER_CARDS[activeFolderId] : null;
 
   return (
-    <div className="relative w-full max-w-[1060px] mx-auto flex flex-col items-center">
-      {/* กรอบตัวละคร 500x500 อยู่ตรงกลางเหมือนเดิม */}
+    <div className="relative w-full max-w-[1160px] mx-auto flex flex-col items-center">
+      {/* กรอบตัวละคร */}
       <div
         ref={containerRef}
-        className="relative w-full max-w-[500px] aspect-square select-none"
+        className="relative w-full max-w-[560px] sm:max-w-[600px] aspect-square select-none"
       >
         {/* Preload เฟรมหลับตา */}
         <div className="hidden">
@@ -145,20 +198,57 @@ export default function InteractiveAvatar({
           ))}
         </div>
 
-        {/* Layer 3.5: กล่องความคิดคำทักทาย */}
+        {/* Layer 3.5: กล่องความคิดคำทักทาย (จับลาก & โยนสลับฝั่ง ซ้าย-ขวา ได้) */}
         {thoughtText !== undefined && (
-          <div className="absolute top-[8%] right-[4%] sm:right-[6%] z-[45] pointer-events-none animate-thought-float">
-            <div className="relative bg-white/95 backdrop-blur-xs border border-neutral-200/90 shadow-sm rounded-2xl px-3.5 py-1.5 min-w-[76px] sm:min-w-[92px] flex items-center justify-center">
-              <span className="text-xs sm:text-sm font-medium text-neutral-700 tracking-tight">
-                {thoughtText}
-              </span>
-              <span
-                className="inline-block w-[2px] h-3.5 ml-0.5 bg-primary animate-pulse"
-                aria-hidden="true"
-              />
+          <div
+            onPointerDown={handleThoughtPointerDown}
+            onPointerMove={handleThoughtPointerMove}
+            onPointerUp={handleThoughtPointerUp}
+            onPointerCancel={handleThoughtPointerUp}
+            style={{
+              transform: isDraggingThought
+                ? `translate3d(${dragOffset.x}px, ${dragOffset.y}px, 0) rotate(${Math.max(
+                    -14,
+                    Math.min(14, dragOffset.x * 0.08)
+                  )}deg) scale(1.06)`
+                : "translate3d(0, 0, 0) rotate(0deg) scale(1)",
+            }}
+            className={`absolute top-[8%] z-[65] touch-none select-none cursor-grab active:cursor-grabbing ${
+              thoughtSide === "right"
+                ? "right-[4%] sm:right-[6%]"
+                : "left-[4%] sm:left-[6%]"
+            } ${
+              isDraggingThought
+                ? "transition-none"
+                : "transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+            }`}
+            title="Drag & throw left or right!"
+          >
+            {/* ตัวกล่องลอย */}
+            <div className={!isDraggingThought ? "animate-thought-float" : ""}>
+              <div className="relative bg-white/95 backdrop-blur-xs border border-neutral-200/90 shadow-sm hover:shadow-md rounded-2xl px-3.5 py-1.5 min-w-[76px] sm:min-w-[92px] flex items-center justify-center transition-shadow">
+                <span className="text-xs sm:text-sm font-medium text-neutral-700 tracking-tight">
+                  {thoughtText}
+                </span>
+                <span
+                  className="inline-block w-[2px] h-3.5 ml-0.5 bg-primary animate-pulse"
+                  aria-hidden="true"
+                />
+              </div>
+
+              {/* หางฟองความคิด (สลับด้านซ้าย-ขวาอัตโนมัติตามฝั่งที่ลอยอยู่) */}
+              {thoughtSide === "right" ? (
+                <>
+                  <span className="absolute -bottom-2 left-2.5 w-2.5 h-2.5 rounded-full bg-white border border-neutral-200/90 shadow-2xs" />
+                  <span className="absolute -bottom-4 left-0.5 w-1.5 h-1.5 rounded-full bg-white border border-neutral-200/90" />
+                </>
+              ) : (
+                <>
+                  <span className="absolute -bottom-2 right-2.5 w-2.5 h-2.5 rounded-full bg-white border border-neutral-200/90 shadow-2xs" />
+                  <span className="absolute -bottom-4 right-0.5 w-1.5 h-1.5 rounded-full bg-white border border-neutral-200/90" />
+                </>
+              )}
             </div>
-            <span className="absolute -bottom-2 left-2.5 w-2.5 h-2.5 rounded-full bg-white border border-neutral-200/90 shadow-2xs" />
-            <span className="absolute -bottom-4 left-0.5 w-1.5 h-1.5 rounded-full bg-white border border-neutral-200/90" />
           </div>
         )}
 
@@ -170,7 +260,7 @@ export default function InteractiveAvatar({
         />
 
         {/* Layer 5: สิ่งของทั้งหมด */}
-        {DESK_ASSETS.map((asset) => {
+        {DESK_ASSETS.filter((asset) => Boolean(asset.src)).map((asset) => {
           const isHovered = hoveredAsset === asset.id;
           const isClicked = swingingAsset === asset.id;
           const behavior = asset.behavior ?? "scale";
@@ -219,7 +309,9 @@ export default function InteractiveAvatar({
               onMouseLeave={() => setHoveredAsset(null)}
               onClick={() => handleAssetClick(asset.id, behavior, asset.hitbox)}
               style={asset.hitbox}
-              className={`absolute z-[60] cursor-pointer ${
+              className={`absolute ${
+                asset.id === "character" ? "z-[58]" : "z-[60]"
+              } cursor-pointer ${
                 DEBUG_HITBOX ? "border border-red-500 bg-red-500/20" : ""
               }`}
               title={asset.alt}
@@ -243,7 +335,7 @@ export default function InteractiveAvatar({
         )}
       </div>
 
-      {/* Layer 8: แสดงด้านข้างเมื่อจอกว้าง 1024px ขึ้นไป (lg:) และแสดงด้านล่างเมื่อจอเล็กกว่านั้น */}
+      {/* Layer 8: การ์ดแฟ้ม */}
       {selectedFolder && (
         <div
           className={`w-full flex justify-center lg:block lg:w-auto lg:absolute ${selectedFolder.cardPosition} z-[75]`}

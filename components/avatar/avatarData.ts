@@ -1,4 +1,4 @@
-export type AssetBehavior = "scale" | "swing" | "static" | "slide";
+export type AssetBehavior = "scale" | "swing" | "static" | "slide" | "scroll";
 export interface DeskAsset {
   id: string;
   src: string;
@@ -114,5 +114,19 @@ export const DESK_ASSETS: DeskAsset[] = [
     behavior: "slide",
     hitbox: { top: "63%", left: "73%", width: "14%", height: "14%" },
     origin: "80% 70%",
+  },
+{
+    id: "character",
+    src: "", 
+    alt: "About Me (Click to scroll to profile)",
+    zIndex: "z-[42]", 
+    behavior: "scroll",
+    hitbox: {
+      top: "14%",
+      left: "40%",
+      width: "22%",
+      height: "44%",
+    },
+    origin: "50% 35%",
   },
 ];

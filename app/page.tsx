@@ -3,13 +3,19 @@
 import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import InteractiveAvatar from "@/components/avatar/InteractiveAvatar";
+import ProfileSection from "@/components/ProfileSection";
 
 const GREETINGS = [
   "Hello!",
+  "Check my CV!",
   "สวัสดี!",
+  "ดู CV สิ!",        
   "こんにちは!",
+  "履歴書を見てね！",     
   "你好!",
+  "看我的简历！",      
   "안녕하세요!",
+  "이력서 봐주세요!",     
 ];
 
 export default function Home() {
@@ -47,7 +53,7 @@ export default function Home() {
     <div className="flex flex-col items-center min-h-screen py-5 bg-white text-neutral-900">
       <Navbar />
 
-      <main className="flex flex-col items-center justify-center w-full max-w-6xl flex-1 px-6 text-center mt-6 mb-8">
+      <main className="flex flex-col items-center justify-center w-full max-w-7xl flex-1 px-4 sm:px-6 text-center mt-2 mb-4">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-neutral-900 leading-tight">
           Welcome to{" "}
           <span className="text-primary font-playfair font-medium italic">
@@ -55,10 +61,11 @@ export default function Home() {
           </span>
         </h1>
 
-        <div className="w-full my-3">
+        <div className="w-full my-1">
           <InteractiveAvatar thoughtText={displayText} />
         </div>
       </main>
+        <ProfileSection />
     </div>
   );
 }

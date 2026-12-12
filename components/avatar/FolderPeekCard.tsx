@@ -17,7 +17,7 @@ export default function FolderPeekCard({ item, onClose }: FolderPeekCardProps) {
       {/* 1. แสดงรูปตัวอย่างเฉพาะการ์ดที่มี previews */}
       {hasPreviews && item.previews && (
         <div className="relative h-20 w-full flex justify-center items-end px-2 -mb-3.5 z-0">
-          {/* ใบซ้าย (จังหวะที่ 1) */}
+          {/* ใบซ้าย */}
           <div className="animate-peek-1">
             <div className="w-[90px] h-[78px] rounded-xl overflow-hidden bg-neutral-100 border-[2.5px] border-white shadow-sm -rotate-8 translate-y-1.5 group-hover:-translate-y-2 group-hover:-rotate-12 transition-all duration-300">
               <img
@@ -28,7 +28,7 @@ export default function FolderPeekCard({ item, onClose }: FolderPeekCardProps) {
             </div>
           </div>
 
-          {/* ใบกลาง (จังหวะที่ 2 - อยู่หน้าสุดและใหญ่สุด) */}
+          {/* ใบกลาง */}
           <div className="animate-peek-2 -mx-3 z-10">
             <div className="w-[98px] h-[84px] rounded-xl overflow-hidden bg-neutral-100 border-[2.5px] border-white shadow-md group-hover:-translate-y-3 transition-all duration-300">
               <img
@@ -39,7 +39,7 @@ export default function FolderPeekCard({ item, onClose }: FolderPeekCardProps) {
             </div>
           </div>
 
-          {/* ใบขวา (จังหวะที่ 3) */}
+          {/* ใบขวา */}
           <div className="animate-peek-3">
             <div className="w-[90px] h-[78px] rounded-xl overflow-hidden bg-neutral-100 border-[2.5px] border-white shadow-sm rotate-8 translate-y-1.5 group-hover:-translate-y-2 group-hover:rotate-12 transition-all duration-300">
               <img
@@ -52,7 +52,7 @@ export default function FolderPeekCard({ item, onClose }: FolderPeekCardProps) {
         </div>
       )}
 
-      {/* 2. ตัวการ์ดแฟ้มสีขาวด้านหน้า (ถ้าไม่มีรูปจะแสดงแค่กล่องนี้เดี่ยวๆ) */}
+      {/* 2. ตัวการ์ดแฟ้มสีขาวด้านหน้า */}
       <div className="relative z-10 bg-white border border-neutral-200/90 rounded-2xl p-4 shadow-[0_12px_30px_-8px_rgba(0,0,0,0.12)] text-left">
         {/* แถวบน: Tag หมวดหมู่ + ปุ่มปิดเล็กๆ */}
         <div className="flex items-center justify-between gap-2 mb-3">
