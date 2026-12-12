@@ -47,7 +47,7 @@ export default function Home() {
     <div className="flex flex-col items-center min-h-screen py-5 bg-white text-neutral-900">
       <Navbar />
 
-      <main className="flex flex-col items-center justify-center w-full max-w-4xl flex-1 px-6 text-center mt-6 mb-8">
+      <main className="flex flex-col items-center justify-center w-full max-w-6xl flex-1 px-6 text-center mt-6 mb-8">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-neutral-900 leading-tight">
           Welcome to{" "}
           <span className="text-primary font-playfair font-medium italic">
@@ -55,10 +55,9 @@ export default function Home() {
           </span>
         </h1>
 
-        <div className="w-full max-w-[460px] sm:max-w-[500px] my-3">
+        <div className="w-full my-3">
           <InteractiveAvatar thoughtText={displayText} />
         </div>
-
       </main>
     </div>
   );
