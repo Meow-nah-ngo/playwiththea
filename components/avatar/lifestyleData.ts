@@ -17,14 +17,6 @@ export const LIFESTYLE_ITEMS: Record<string, LifestylePopContent> = {
       "staying hydrated is key! 💧",
     ],
   },
-  coffee: {
-    type: "bubble",
-    messages: [
-      "Caffeine Level: 85% — Ready to code ☕",
-      "Iced Americano mode: ON ⚡",
-      "Fueling up for Next.js & Figma 💻",
-    ],
-  },
   cake: {
     type: "bubble",
     messages: [

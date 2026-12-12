@@ -4,7 +4,7 @@ export interface FolderCardItem {
   title: string;
   subtitle: string;
   href?: string;
-  previews: string[];
+  previews?: string[];
   cardPosition: string;
 }
 
@@ -78,8 +78,8 @@ export const FOLDER_CARDS: Record<string, FolderCardItem> = {
   },
   books: {
     id: "books",
-    tag: "*05 STUDY & READING LIST.",
-    title: "CS & Notes",
+    tag: "*05 Plan & Learn.",
+    title: "Planner",
     subtitle: "click to open",
     href: "#about",
     previews: [
@@ -89,4 +89,13 @@ export const FOLDER_CARDS: Record<string, FolderCardItem> = {
     ],
     cardPosition: "mt-4 md:mt-0 md:bottom-[14%] md:right-0",
   },
+  coffee: {
+    id: "coffee",
+    tag: "*SUPPORT & FUEL.",
+    title: "Buy me a coffee",
+    subtitle: "fuel my next late-night code",
+    href: "https://ko-fi.com/buytheaacoffee",
+    cardPosition: "mt-4 lg:mt-0 lg:top-[22%] lg:left-0",
+  },
 };
+

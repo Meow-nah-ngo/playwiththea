@@ -9,39 +9,50 @@ interface FolderPeekCardProps {
 }
 
 export default function FolderPeekCard({ item, onClose }: FolderPeekCardProps) {
+  const isExternal = item.href?.startsWith("http");
+  const hasPreviews = Boolean(item.previews && item.previews.length > 0);
+
   const CardBody = (
-    <div className="group relative w-[235px] sm:w-[260px] animate-folder-pop cursor-pointer select-none">
-      {/* 1. รูปตัวอย่าง 3 ใบที่แง้มโผล่ขึ้นมาจากด้านหลังแฟ้ม */}
-      <div className="relative h-14 w-full flex justify-center items-end px-3 -mb-3 z-0">
-        {/* ใบซ้าย */}
-        <div className="w-[74px] h-[64px] rounded-lg overflow-hidden bg-neutral-100 border-2 border-white shadow-sm -rotate-8 translate-y-1 group-hover:-translate-y-1.5 group-hover:-rotate-12 transition-all duration-300">
-          <img
-            src={item.previews[0]}
-            alt=""
-            className="w-full h-full object-cover"
-          />
-        </div>
+    <div className="group relative w-[265px] sm:w-[290px] animate-folder-pop cursor-pointer select-none">
+      {/* 1. แสดงรูปตัวอย่างเฉพาะการ์ดที่มี previews */}
+      {hasPreviews && item.previews && (
+        <div className="relative h-20 w-full flex justify-center items-end px-2 -mb-3.5 z-0">
+          {/* ใบซ้าย (จังหวะที่ 1) */}
+          <div className="animate-peek-1">
+            <div className="w-[90px] h-[78px] rounded-xl overflow-hidden bg-neutral-100 border-[2.5px] border-white shadow-sm -rotate-8 translate-y-1.5 group-hover:-translate-y-2 group-hover:-rotate-12 transition-all duration-300">
+              <img
+                src={item.previews[0]}
+                alt=""
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
 
-        {/* ใบกลาง (อยู่หน้าสุดของชุดรูป) */}
-        <div className="w-[78px] h-[68px] rounded-lg overflow-hidden bg-neutral-100 border-2 border-white shadow-md -mx-2 z-10 group-hover:-translate-y-2.5 transition-all duration-300">
-          <img
-            src={item.previews[1]}
-            alt=""
-            className="w-full h-full object-cover"
-          />
-        </div>
+          {/* ใบกลาง (จังหวะที่ 2 - อยู่หน้าสุดและใหญ่สุด) */}
+          <div className="animate-peek-2 -mx-3 z-10">
+            <div className="w-[98px] h-[84px] rounded-xl overflow-hidden bg-neutral-100 border-[2.5px] border-white shadow-md group-hover:-translate-y-3 transition-all duration-300">
+              <img
+                src={item.previews[1]}
+                alt=""
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
 
-        {/* ใบขวา */}
-        <div className="w-[74px] h-[64px] rounded-lg overflow-hidden bg-neutral-100 border-2 border-white shadow-sm rotate-8 translate-y-1 group-hover:-translate-y-1.5 group-hover:rotate-12 transition-all duration-300">
-          <img
-            src={item.previews[2]}
-            alt=""
-            className="w-full h-full object-cover"
-          />
+          {/* ใบขวา (จังหวะที่ 3) */}
+          <div className="animate-peek-3">
+            <div className="w-[90px] h-[78px] rounded-xl overflow-hidden bg-neutral-100 border-[2.5px] border-white shadow-sm rotate-8 translate-y-1.5 group-hover:-translate-y-2 group-hover:rotate-12 transition-all duration-300">
+              <img
+                src={item.previews[2]}
+                alt=""
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* 2. ตัวการ์ดแฟ้มสีขาวด้านหน้า */}
+      {/* 2. ตัวการ์ดแฟ้มสีขาวด้านหน้า (ถ้าไม่มีรูปจะแสดงแค่กล่องนี้เดี่ยวๆ) */}
       <div className="relative z-10 bg-white border border-neutral-200/90 rounded-2xl p-4 shadow-[0_12px_30px_-8px_rgba(0,0,0,0.12)] text-left">
         {/* แถวบน: Tag หมวดหมู่ + ปุ่มปิดเล็กๆ */}
         <div className="flex items-center justify-between gap-2 mb-3">
@@ -93,10 +104,15 @@ export default function FolderPeekCard({ item, onClose }: FolderPeekCardProps) {
     </div>
   );
 
-    return (
+  return (
     <div className="relative">
       {item.href ? (
-        <Link href={item.href} onClick={onClose}>
+        <Link
+          href={item.href}
+          onClick={onClose}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+        >
           {CardBody}
         </Link>
       ) : (
