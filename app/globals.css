@@ -62,3 +62,53 @@ body {
   font-family: var(--font-sans), var(--font-serif), var(--font-newsreader), var(--font-playfair), sans-serif;
   background-image: radial-gradient(var(--border) 1px, transparent 1px);
 }
+
+/* แกว่งเบาๆ ตอนปกติ */
+@keyframes charm-gentle {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+/* แกว่งแรงขึ้นตอนเอาเมาส์ไปโดน */
+@keyframes charm-swing {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(12deg);
+  }
+  40% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(6deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+.animate-charm-gentle {
+  animation: charm-gentle 3s ease-in-out infinite;
+}
+
+.animate-charm-swing {
+  animation: charm-swing 1.2s ease-in-out infinite;
+}
+
+@keyframes thought-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-thought-float {
+  animation: thought-float 3.2s ease-in-out infinite;
+}
