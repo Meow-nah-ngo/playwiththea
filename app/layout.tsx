@@ -30,7 +30,12 @@ export default function RootLayout({
       lang="en"
       className={`${jakarta.variable} ${instrumentSerif.variable} font-sans`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col"
+      >
+        {children}
+      </body>
     </html>
   );
 }

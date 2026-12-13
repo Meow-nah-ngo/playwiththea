@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import InteractiveAvatar from "@/components/avatar/InteractiveAvatar";
 import ProfileSection from "@/components/ProfileSection";
 import ProjectSection from "@/components/ProjectSection";
+import ContactSection from "@/components/ContactSection";
 
 const GREETINGS = [
   "Hello!",
@@ -65,9 +66,11 @@ export default function Home() {
         <div className="w-full my-1">
           <InteractiveAvatar thoughtText={displayText} />
         </div>
-      </main>
         <ProfileSection />
         <ProjectSection />
+        <ContactSection />
+      </main>
+        
     </div>
   );
 }

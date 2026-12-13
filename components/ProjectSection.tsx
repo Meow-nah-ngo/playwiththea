@@ -38,7 +38,7 @@ export default function ProjectsSection() {
         </h1>
         <div>
           <h2 className="text-primary font-semibold text-2xl">
-            works
+            projects
           </h2>
         </div>
       </div>

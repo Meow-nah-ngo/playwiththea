@@ -23,7 +23,7 @@ export default function ProfileSection() {
       <div className="flex flex-row items-center justify-start w-full text-center gap-2">
         <h1 className="text-foreground font-medium text-7xl">01</h1>
         <h2 className="text-primary font-semibold text-xl">
-          creator profile and resume
+          about
         </h2>
       </div>
 
