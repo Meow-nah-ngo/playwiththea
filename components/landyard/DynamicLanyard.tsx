@@ -10,6 +10,7 @@ interface DynamicLanyardProps {
   strapImage?: string;
   metal?: "silver" | "gold" | "graphite";
   finish?: "glossy" | "matte" | "holographic" | "metallic";
+  anchor?: "left" | "center" | "right";
   size?: number;
   strapLength?: number;
   breeze?: number;
@@ -18,10 +19,11 @@ interface DynamicLanyardProps {
 
 export default function DynamicLanyard({
   cardData,
-  strapColor = "#5b1924",
+  strapColor = "#93a3bc",
   strapImage,
   metal = "silver",
   finish = "glossy",
+  anchor = "left",
   size = 0.58,
   strapLength = 0.48,
   breeze = 0.4,
@@ -55,6 +57,7 @@ export default function DynamicLanyard({
       strapColor={strapColor}
       metal={metal}
       finish={finish}
+      anchor={anchor}
       cornerRadius={0.28}
       size={size}
       strapLength={strapLength}
