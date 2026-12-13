@@ -1,6 +1,22 @@
+"use client";
+
 import Link from "next/link";
 
 export default function Navbar() {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (href.startsWith("#")) {
+      const targetEl = document.getElementById(href.slice(1));
+      if (targetEl) {
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: "smooth" });
+        window.history.pushState(null, "", href);
+      }
+    }
+  };
+
   return (
     <nav
       aria-label="Primary Navigation"
@@ -8,6 +24,7 @@ export default function Navbar() {
     >
       <Link
         href="#about"
+        onClick={(e) => handleNavClick(e, "#about")}
         className="inline-block px-1 py-0.5 hover:text-primary hover:rotate-3 active:scale-95 transition-all duration-300 ease-out"
       >
         about
@@ -17,6 +34,7 @@ export default function Navbar() {
       </span>
       <Link
         href="#projects"
+        onClick={(e) => handleNavClick(e, "#projects")}
         className="inline-block px-1 py-0.5 hover:text-primary hover:rotate-3 active:scale-95 transition-all duration-300 ease-out"
       >
         projects
@@ -26,6 +44,7 @@ export default function Navbar() {
       </span>
       <Link
         href="#contact"
+        onClick={(e) => handleNavClick(e, "#contact")}
         className="inline-block px-1 py-0.5 hover:text-primary hover:rotate-3 active:scale-95 transition-all duration-300 ease-out"
       >
         contact

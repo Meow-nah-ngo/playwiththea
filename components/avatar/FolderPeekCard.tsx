@@ -10,7 +10,23 @@ interface FolderPeekCardProps {
 
 export default function FolderPeekCard({ item, onClose }: FolderPeekCardProps) {
   const isExternal = item.href?.startsWith("http");
+  const isHashLink = item.href?.startsWith("#");
   const hasPreviews = Boolean(item.previews && item.previews.length > 0);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    onClose();
+
+    // ถ้าเป็นลิงก์แบบ #id (เช่น #projects, #about) ให้สั่งเลื่อนเองทุกครั้งที่กด แม้ URL เดิมจะค้าง #id นั้นอยู่
+    if (isHashLink && item.href) {
+      const targetId = item.href.slice(1);
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: "smooth" });
+        window.history.pushState(null, "", item.href);
+      }
+    }
+  };
 
   const CardBody = (
     <div className="group relative w-full max-w-[270px] sm:max-w-[300px] mx-auto animate-folder-pop cursor-pointer select-none">
@@ -109,7 +125,7 @@ export default function FolderPeekCard({ item, onClose }: FolderPeekCardProps) {
       {item.href ? (
         <Link
           href={item.href}
-          onClick={onClose}
+          onClick={handleLinkClick}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
           className="w-full max-w-[270px] sm:max-w-[300px]"

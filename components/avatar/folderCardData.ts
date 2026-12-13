@@ -28,7 +28,7 @@ export const FOLDER_CARDS: Record<string, FolderCardItem> = {
     tag: "*04 CANON EOS M10.",
     title: "Photo journal",
     subtitle: "click to open",
-    href: "#gallery",
+    href: "#playground",
     previews: [
       "/gallery/photo-1.jpg",
       "/gallery/photo-2.jpg",
@@ -41,7 +41,7 @@ export const FOLDER_CARDS: Record<string, FolderCardItem> = {
     tag: "*03 ILLUSTRATION & 2D ART.",
     title: "12 artworks",
     subtitle: "click to open",
-    href: "#art",
+    href: "#playground",
     previews: [
       "/previews/art-1.jpg",
       "/previews/art-2.jpg",
@@ -56,7 +56,7 @@ export const FOLDER_CARDS: Record<string, FolderCardItem> = {
     tag: "*02 UX/UI & PROTOTYPES.",
     title: "4 designs",
     subtitle: "click to open",
-    href: "#design",
+    href: "#projects",
     previews: [
       "/previews/ui-1.jpg",
       "/previews/ui-2.jpg",
@@ -69,6 +69,7 @@ export const FOLDER_CARDS: Record<string, FolderCardItem> = {
     tag: "*06 OFF-SCREEN & SPORTS.",
     title: "Hoops & Run",
     subtitle: "3-4x a week",
+    href: "#playground",
     previews: [
       "/previews/sport-1.jpg",
       "/previews/sport-2.jpg",
