@@ -9,15 +9,15 @@ import {
 
 export default function ProfileBio() {
   return (
-    <div className="px-2 sm:px-0 text-left">
+    <div className="px-1 sm:px-0 text-left">
       {/* Action & External Link Pills */}
-      <div className="flex flex-wrap items-center gap-2.5 mt-6 mb-5">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-2 lg:mt-6 mb-5">
         <a
           href={SOCIAL_LINKS.cvUrl}
           target="_blank"
           rel="noopener noreferrer"
           download
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-white font-mono text-xs tracking-wider uppercase hover:bg-secondary hover:text-secondary-foreground duration-500 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-primary text-white font-mono text-[11px] sm:text-xs tracking-wider uppercase hover:bg-secondary hover:text-secondary-foreground duration-500 transition-colors"
         >
           <span>Download CV</span>
           <span aria-hidden="true">↓</span>
@@ -27,7 +27,7 @@ export default function ProfileBio() {
           href={SOCIAL_LINKS.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-neutral-200/90 text-neutral-700 font-mono text-xs tracking-wider uppercase hover:border-ring hover:text-neutral-950 duration-500 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white border border-neutral-200/90 text-neutral-700 font-mono text-[11px] sm:text-xs tracking-wider uppercase hover:border-ring hover:text-neutral-950 duration-500 transition-colors"
         >
           <span>GitHub</span>
           <span aria-hidden="true">↗</span>
@@ -37,18 +37,18 @@ export default function ProfileBio() {
           href={SOCIAL_LINKS.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-neutral-200/90 text-neutral-700 font-mono text-xs tracking-wider uppercase hover:border-ring hover:text-neutral-950 duration-500 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white border border-neutral-200/90 text-neutral-700 font-mono text-[11px] sm:text-xs tracking-wider uppercase hover:border-ring hover:text-neutral-950 duration-500 transition-colors"
         >
           <span>LinkedIn</span>
           <span aria-hidden="true">↗</span>
         </a>
       </div>
 
-      <h3 className="font-serif text-espresso italic text-2xl sm:text-3xl text-foreground mb-5">
+      <h3 className="font-serif text-espresso italic text-2xl sm:text-3xl mb-4 sm:mb-5">
         About me
       </h3>
 
-      <div className="space-y-3.5 text-sm text-neutral-600 leading-relaxed max-w-prose">
+      <div className="space-y-3.5 text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-prose">
         {PROFILE_BIO_PARAGRAPHS.map((p, idx) => (
           <p key={idx}>
             {p.before}
@@ -61,11 +61,11 @@ export default function ProfileBio() {
       </div>
 
       {/* 2-Column Resume Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7 mt-8 pt-7 border-t border-neutral-200/80">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 sm:gap-y-7 mt-7 sm:mt-8 pt-6 sm:pt-7 border-t border-neutral-200/80">
         {/* Column 1: Education, Awards, Languages */}
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           <div>
-            <h4 className="font-mono text-[11px] uppercase tracking-wider text-neutral-400 mb-2.5">
+            <h4 className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-400 mb-2">
               Education
             </h4>
             <div className="space-y-2 text-xs">
@@ -82,7 +82,7 @@ export default function ProfileBio() {
           </div>
 
           <div>
-            <h4 className="font-mono text-[11px] uppercase tracking-wider text-neutral-400 mb-2.5">
+            <h4 className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-400 mb-2">
               Awards
             </h4>
             <div className="space-y-2.5 text-xs">
@@ -96,7 +96,7 @@ export default function ProfileBio() {
           </div>
 
           <div>
-            <h4 className="font-mono text-[11px] uppercase tracking-wider text-neutral-400 mb-1.5">
+            <h4 className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-400 mb-1.5">
               Languages
             </h4>
             <p className="text-xs text-neutral-600">{LANGUAGES_TEXT}</p>
@@ -105,10 +105,10 @@ export default function ProfileBio() {
 
         {/* Column 2: Experience */}
         <div>
-          <h4 className="font-mono text-[11px] uppercase tracking-wider text-neutral-400 mb-2.5">
+          <h4 className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-400 mb-2">
             Experience
           </h4>
-          <div className="space-y-4 text-xs">
+          <div className="space-y-3.5 sm:space-y-4 text-xs">
             {EXPERIENCE_LIST.map((exp) => (
               <div key={exp.role}>
                 <p className="font-semibold text-neutral-800">{exp.role}</p>

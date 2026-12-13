@@ -47,64 +47,68 @@ export default function ContactSection() {
       id="contact"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      className="relative w-full max-w-7xl mx-auto px-4 sm:px-8 pt-24 pb-16 flex flex-col justify-between min-h-[85vh] overflow-x-clip"
+      className="relative w-full max-w-7xl mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-12 sm:pb-16 flex flex-col justify-between min-h-[85vh] overflow-x-clip"
     >
-      {/* หัวข้อ Section 03 + ป้ายสถานะ */}
-      <div className="flex flex-row items-center justify-between w-full z-20">
+      {/* หัวข้อ Section 03 + ป้ายสถานะ (เว้นระยะห่างด้านล่างชัดเจน ไม่ทับ Collage) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 w-full z-20 mb-12 sm:mb-8">
         <div className="flex flex-row items-center justify-start gap-3">
-          <h1 className="text-foreground font-medium text-7xl">03</h1>
+          <h1 className="text-foreground font-medium text-5xl sm:text-7xl">
+            03
+          </h1>
           <div>
-            <h2 className="text-primary font-semibold text-2xl">contact</h2>
+            <h2 className="text-primary font-semibold text-xl sm:text-2xl">
+              contact
+            </h2>
           </div>
         </div>
 
-        <div className="hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e5ede2] border border-border shadow-[2px_2px_0px_#dfd6c7]">
+        <div className="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e5ede2] border border-border shadow-[2px_2px_0px_#dfd6c7]">
           <span className="w-2 h-2 rounded-full bg-[#6b8e63] animate-pulse" />
-          <span className="font-mono text-[11px] text-espresso tracking-wider uppercase">
+          <span className="font-mono text-[10px] sm:text-[11px] text-espresso tracking-wider uppercase">
             Open to projects · BKK
           </span>
         </div>
       </div>
 
-      {/* เวทีกลาง: Scrapbook Collage + let's talk */}
-      <div className="relative my-auto py-20 sm:py-24 flex flex-col items-center text-center max-w-4xl mx-auto w-full">
+      {/* เวทีกลาง: Scrapbook Collage + let's talk (เพิ่มระยะหายใจบน-ล่าง) */}
+      <div className="relative my-auto py-12 sm:py-24 flex flex-col items-center text-center max-w-4xl mx-auto w-full">
         {/* === เลเยอร์พื้นหลัง Scrapbook Collage === */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center select-none"
         >
-          <div className="relative w-[340px] sm:w-[680px] md:w-[760px] h-[250px] sm:h-[310px]">
+          <div className="relative w-[290px] sm:w-[640px] md:w-[760px] h-[160px] sm:h-[290px] md:h-[310px]">
             {/* 1. แผ่นซ้าย: กระดาษสมุดกริดสันห่วง (Spiral Grid Note) */}
             <div
               style={{
                 transform: `translate3d(${tilt.x * -6}px, ${tilt.y * -4}px, 0) rotate(-3.5deg)`,
               }}
-              className="absolute left-2 sm:left-8 top-4 w-[185px] sm:w-[270px] h-[200px] sm:h-[255px] rounded-xl bg-[#fbf8f1] border border-border shadow-[0_12px_28px_-10px_rgba(92,75,65,0.16)] transition-transform duration-300 ease-out"
+              className="absolute left-2 sm:left-6 md:left-8 top-2 sm:top-4 w-[130px] sm:w-[250px] md:w-[270px] h-[135px] sm:h-[240px] md:h-[255px] rounded-xl bg-[#fbf8f1] border border-border shadow-[0_10px_24px_-10px_rgba(92,75,65,0.14)] transition-transform duration-300 ease-out"
             >
               <div
                 className="w-full h-full rounded-xl opacity-55"
                 style={{
                   backgroundImage:
                     "linear-gradient(to right, #e5ddd0 1px, transparent 1px), linear-gradient(to bottom, #e5ddd0 1px, transparent 1px)",
-                  backgroundSize: "18px 18px",
+                  backgroundSize: "16px 16px",
                 }}
               />
 
               {/* ห่วงสันเกลียวด้านซ้าย */}
-              <div className="absolute -left-2.5 top-5 bottom-5 flex flex-col justify-between">
-                {[...Array(7)].map((_, idx) => (
+              <div className="absolute -left-2 sm:-left-2.5 top-3.5 sm:top-5 bottom-3.5 sm:bottom-5 flex flex-col justify-between">
+                {[...Array(5)].map((_, idx) => (
                   <span
                     key={idx}
-                    className="w-4 h-1.5 rounded-full border border-espresso/40 bg-background block"
+                    className="w-3 sm:w-4 h-1 sm:h-1.5 rounded-full border border-espresso/40 bg-background block"
                   />
                 ))}
               </div>
 
               {/* เทปแปะด้านบนสมุด */}
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-5 rotate-2 bg-[#dfd2be]/85 border border-espresso/15" />
+              <div className="absolute -top-2 sm:-top-3 left-1/2 -translate-x-1/2 w-12 sm:w-20 h-3 sm:h-5 rotate-2 bg-[#dfd2be]/85 border border-espresso/15" />
 
               {/* โพสต์อิทสีชมพูพีชพับมุมล่างซ้าย */}
-              <div className="absolute -left-5 bottom-6 w-16 h-16 sm:w-20 sm:h-20 rotate-6 rounded-sm bg-[#f4dfe0] border border-espresso/15 shadow-xs" />
+              <div className="absolute -left-2.5 sm:-left-5 bottom-3 sm:bottom-6 w-10 h-10 sm:w-20 sm:h-20 rotate-6 rounded-sm bg-[#f4dfe0] border border-espresso/15 shadow-xs" />
             </div>
 
             {/* 2. แผ่นกลาง: กระดาษครีม + โพสต์อิทเหลือง "say hello!" */}
@@ -112,38 +116,38 @@ export default function ContactSection() {
               style={{
                 transform: `translate3d(${tilt.x * 4}px, ${tilt.y * -5}px, 0) rotate(1.5deg)`,
               }}
-              className="absolute left-1/2 -translate-x-1/2 top-2 w-[210px] sm:w-[300px] h-[210px] sm:h-[260px] rounded-lg bg-[#f9f5eb] border border-border/90 shadow-[0_10px_24px_-10px_rgba(92,75,65,0.12)] transition-transform duration-300 ease-out"
+              className="absolute left-1/2 -translate-x-1/2 top-0 sm:top-2 w-[160px] sm:w-[280px] md:w-[300px] h-[145px] sm:h-[245px] md:h-[260px] rounded-lg bg-[#f9f5eb] border border-border/90 shadow-[0_10px_24px_-10px_rgba(92,75,65,0.12)] transition-transform duration-300 ease-out"
             >
               {/* โพสต์อิทสีเหลืองเนยด้านบนขวา */}
-              <div className="absolute -top-6 right-5 sm:right-8 w-24 sm:w-28 h-20 sm:h-24 rotate-2 bg-[#f8f0c6] border border-espresso/15 shadow-sm flex flex-col items-center justify-start pt-3">
-                <span className="font-serif italic text-sm sm:text-base text-foreground/85">
+              <div className="absolute -top-4 sm:-top-6 right-3 sm:right-8 w-16 sm:w-28 h-12 sm:h-24 rotate-2 bg-[#f8f0c6] border border-espresso/15 shadow-sm flex flex-col items-center justify-start pt-1.5 sm:pt-3">
+                <span className="font-serif italic text-[11px] sm:text-base text-foreground/85">
                   say hello!
                 </span>
               </div>
 
               {/* เทปแปะด้านล่าง */}
-              <div className="absolute -bottom-2.5 left-12 w-20 h-4 -rotate-3 bg-[#d8cbb8]/80" />
+              <div className="hidden sm:block absolute -bottom-2.5 left-12 w-20 h-4 -rotate-3 bg-[#d8cbb8]/80" />
             </div>
 
-            {/* 3. แผ่นขวา: กระดาษโน้ต + ตราประทับ + โพลารอยด์ + รอยวงกาแฟ */}
+            {/* 3. แผ่นขวา: กระดาษโน้ต + ตราประทับ + โพลารอยด์ */}
             <div
               style={{
                 transform: `translate3d(${tilt.x * 7}px, ${tilt.y * 5}px, 0) rotate(3deg)`,
               }}
-              className="absolute right-2 sm:right-8 top-6 w-[180px] sm:w-[260px] h-[195px] sm:h-[245px] rounded-xl bg-[#f7f2e7] border border-border shadow-[0_12px_28px_-10px_rgba(92,75,65,0.15)] transition-transform duration-300 ease-out"
+              className="absolute right-2 sm:right-6 md:right-8 top-3 sm:top-6 w-[125px] sm:w-[240px] md:w-[260px] h-[130px] sm:h-[230px] md:h-[245px] rounded-xl bg-[#f7f2e7] border border-border shadow-[0_10px_24px_-10px_rgba(92,75,65,0.14)] transition-transform duration-300 ease-out"
             >
               {/* เทปตารางด้านบน */}
-              <div className="absolute -top-3 left-8 w-16 h-4 -rotate-3 bg-[#e6dccb]/85 border border-espresso/10" />
+              <div className="hidden sm:block absolute -top-3 left-8 w-16 h-4 -rotate-3 bg-[#e6dccb]/85 border border-espresso/10" />
 
               {/* ตราประทับวงกลม PLAYWITHTHEA 2026 STUDIO */}
-              <div className="absolute -top-5 -right-3 sm:-right-5 w-16 h-16 sm:w-20 sm:h-20 rotate-12 rounded-full bg-card/95 border border-espresso/45 flex flex-col items-center justify-center text-espresso shadow-xs">
-                <span className="font-mono text-[6px] sm:text-[7px] tracking-widest uppercase">
+              <div className="absolute -top-3.5 sm:-top-5 -right-2 sm:-right-5 w-11 h-11 sm:w-20 sm:h-20 rotate-12 rounded-full bg-card/95 border border-espresso/45 flex flex-col items-center justify-center text-espresso shadow-xs">
+                <span className="font-mono text-[4px] sm:text-[7px] tracking-widest uppercase">
                   PLAYWITHTHEA
                 </span>
-                <span className="font-mono text-[10px] sm:text-xs font-semibold my-0.5">
+                <span className="font-mono text-[7px] sm:text-xs font-semibold sm:my-0.5">
                   2026
                 </span>
-                <span className="font-mono text-[6px] sm:text-[7px] tracking-widest uppercase">
+                <span className="font-mono text-[4px] sm:text-[7px] tracking-widest uppercase">
                   STUDIO
                 </span>
               </div>
@@ -152,7 +156,7 @@ export default function ContactSection() {
               <div className="hidden sm:block absolute -right-6 -bottom-5 w-24 h-24 rounded-full border-[3px] border-[#cbb89d]/35" />
 
               {/* รูปโพลารอยด์จิ๋วมุมขวาล่าง */}
-              <div className="hidden sm:flex flex-col items-center justify-between absolute right-4 bottom-3 w-24 h-28 rotate-6 rounded-sm bg-card border border-border p-1.5 pb-4 shadow-sm">
+              <div className="flex flex-col items-center justify-between absolute right-2 sm:right-4 bottom-1.5 sm:bottom-3 w-11 h-13 sm:w-24 sm:h-28 rotate-6 rounded-sm bg-card border border-border p-1 sm:p-1.5 pb-2 sm:pb-4 shadow-sm">
                 <div className="w-full h-full bg-[#efe8dc] overflow-hidden flex items-center justify-center">
                   {!polaroidErr ? (
                     <img
@@ -162,7 +166,7 @@ export default function ContactSection() {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <svg viewBox="0 0 64 64" className="w-12 h-12">
+                    <svg viewBox="0 0 64 64" className="w-7 h-7 sm:w-12 sm:h-12">
                       <circle cx="32" cy="44" r="16" fill="#d9c6b0" />
                       <rect
                         x="20"
@@ -182,7 +186,7 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* === Doodle วาดเส้นน่ารักๆ รอบ Collage === */}
+            {/* === Doodle วาดเส้น (แสดงเฉพาะจอ sm ขึ้นไป เพื่อไม่ให้มือถืออึดอัด) === */}
             {/* แก้วกาแฟ (ซ้ายบน) */}
             <svg
               viewBox="0 0 48 48"
@@ -275,18 +279,13 @@ export default function ContactSection() {
               <path d="M18 40h18" />
             </svg>
 
-            {/* === ประกายดาว ✦ วางในพื้นที่ว่างรอบนอก ไม่ทับชิ้นส่วนอื่น === */}
-            {/* ดวงซ้ายบน (นอกขอบสมุดกริด) */}
-            <span className="absolute -left-2 sm:-left-12 -top-3 text-espresso/55 text-base">
+            {/* === ประกายดาว ✦ วางในพื้นที่ว่างรอบนอก === */}
+            <span className="absolute -left-2 sm:-left-12 -top-3 text-espresso/50 text-xs sm:text-base">
               ✦
             </span>
-
-            {/* ดวงขวาบน (ลอยเดี่ยวเหนือตราประทับด้านนอก) */}
-            <span className="absolute right-3 sm:-right-10 -top-7 text-espresso/60 text-lg">
+            <span className="absolute right-1 sm:-right-10 -top-5 sm:-top-7 text-espresso/55 text-sm sm:text-lg">
               ✦
             </span>
-
-            {/* ดวงขวาล่าง (พื้นที่ว่างใต้โคมไฟ) */}
             <span className="hidden sm:inline absolute -right-11 bottom-8 text-espresso/50 text-xs">
               ✦
             </span>
@@ -295,7 +294,7 @@ export default function ContactSection() {
 
         {/* === เลเยอร์ข้อความหลักด้านหน้า === */}
         <div className="relative z-10 px-4">
-          <h3 className="text-6xl sm:text-7xl md:text-8xl tracking-tight leading-none text-foreground drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]">
+          <h3 className="text-5xl sm:text-7xl md:text-8xl tracking-tight leading-none text-foreground drop-shadow-[0_1px_0_rgba(255,255,255,0.8)]">
             <span className="font-semibold">let&apos;s </span>
             <span className="font-serif italic font-normal text-foreground/90">
               talk
@@ -304,19 +303,19 @@ export default function ContactSection() {
         </div>
       </div>
 
-      {/* คำโปรย + ปุ่มแคปซูล 4 ปุ่มด้านล่าง */}
-      <div className="relative z-20 flex flex-col items-center text-center max-w-2xl mx-auto pb-8">
-        <p className="font-sans text-sm sm:text-base text-espresso/90 leading-relaxed max-w-lg">
+      {/* คำโปรย + ปุ่มแคปซูล 4 ปุ่มด้านล่าง (เว้นระยะห่างจาก Collage ชัดเจน) */}
+      <div className="relative z-20 mt-8 sm:mt-4 flex flex-col items-center text-center max-w-2xl mx-auto pb-8 sm:pb-10">
+        <p className="font-sans text-xs sm:text-base text-espresso/90 leading-relaxed max-w-xs sm:max-w-lg">
           Open to full-stack development, UX/UI design, and data-driven product
           roles, as well as freelance collaborations.
         </p>
 
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+        <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
           <button
             type="button"
             onClick={handleCopyEmail}
             title="Click to copy email"
-            className={`px-5 py-2.5 rounded-full border border-border shadow-[2px_2px_0px_#dfd6c7] hover:-translate-y-0.5 font-mono text-xs text-foreground tracking-wide transition-all duration-200 cursor-pointer ${
+            className={`px-4 sm:px-5 py-2.5 rounded-full border border-border shadow-[2px_2px_0px_#dfd6c7] hover:-translate-y-0.5 font-mono text-[11px] sm:text-xs text-foreground tracking-wide transition-all duration-200 cursor-pointer ${
               copied ? "bg-[#e3ece1]" : "bg-[#dfe6ed]/90 hover:bg-[#dfe6ed]"
             }`}
           >
@@ -327,7 +326,7 @@ export default function ContactSection() {
             href={CONTACT_DATA.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-full bg-[#f6ecc4]/90 hover:bg-[#f6ecc4] border border-border shadow-[2px_2px_0px_#dfd6c7] hover:-translate-y-0.5 font-mono text-xs text-foreground tracking-wide transition-all duration-200"
+            className="px-4 sm:px-5 py-2.5 rounded-full bg-[#f6ecc4]/90 hover:bg-[#f6ecc4] border border-border shadow-[2px_2px_0px_#dfd6c7] hover:-translate-y-0.5 font-mono text-[11px] sm:text-xs text-foreground tracking-wide transition-all duration-200"
           >
             Download CV ↗
           </a>
@@ -338,7 +337,7 @@ export default function ContactSection() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`px-5 py-2.5 rounded-full ${item.pillClass} border border-border shadow-[2px_2px_0px_#dfd6c7] hover:-translate-y-0.5 font-mono text-xs text-foreground tracking-wide transition-all duration-200`}
+              className={`px-4 sm:px-5 py-2.5 rounded-full ${item.pillClass} border border-border shadow-[2px_2px_0px_#dfd6c7] hover:-translate-y-0.5 font-mono text-[11px] sm:text-xs text-foreground tracking-wide transition-all duration-200`}
             >
               {item.label} ↗
             </a>
@@ -347,7 +346,7 @@ export default function ContactSection() {
       </div>
 
       {/* Footer ปิดท้าย */}
-      <footer className="relative z-20 w-full pt-6 border-t border-border/70 flex items-center justify-between font-mono text-[11px] text-espresso/70">
+      <footer className="relative z-20 w-full pt-5 sm:pt-6 border-t border-border/70 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] text-espresso/70">
         <span>© 2026 Thitaree Lumsan · Bangkok</span>
 
         <button

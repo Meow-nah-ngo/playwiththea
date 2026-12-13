@@ -18,6 +18,7 @@ export default function InteractiveAvatar({
   thoughtText,
 }: InteractiveAvatarProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const folderCardRef = useRef<HTMLDivElement>(null);
   const swingTimerRef = useRef<NodeJS.Timeout | null>(null);
   const bubbleTimerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -61,7 +62,6 @@ export default function InteractiveAvatar({
     if (!isDraggingThought) return;
     setIsDraggingThought(false);
 
-    // เช็กตำแหน่งที่ปล่อยเทียบกับเส้นกึ่งกลางของกรอบตัวละคร
     if (containerRef.current) {
       const rect = containerRef.current.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
@@ -73,7 +73,6 @@ export default function InteractiveAvatar({
       }
     }
 
-    // รีเซ็ตระยะลากเพื่อให้เด้งเข้าตำแหน่งฝั่งใหม่แบบนุ่มๆ
     setDragOffset({ x: 0, y: 0 });
   };
   // =========================================================================
@@ -98,7 +97,7 @@ export default function InteractiveAvatar({
       setActiveFolderId(null);
       const aboutSection = document.getElementById("about");
       if (aboutSection) {
-        aboutSection.scrollIntoView();
+        aboutSection.scrollIntoView({ behavior: "smooth" });
       }
       return;
     }
@@ -113,7 +112,19 @@ export default function InteractiveAvatar({
     // 2. เปิด/สลับการ์ดแฟ้ม
     if (FOLDER_CARDS[id]) {
       setActiveBubble(null);
-      setActiveFolderId((prev) => (prev === id ? null : id));
+      setActiveFolderId((prev) => {
+        const next = prev === id ? null : id;
+        // บนมือถือ ให้เลื่อนลงให้เห็นการ์ดแฟ้มที่เปิดขึ้นด้านล่างเล็กน้อย
+        if (next && window.innerWidth < 1024) {
+          setTimeout(() => {
+            folderCardRef.current?.scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+            });
+          }, 80);
+        }
+        return next;
+      });
       return;
     }
 
@@ -151,11 +162,11 @@ export default function InteractiveAvatar({
   const selectedFolder = activeFolderId ? FOLDER_CARDS[activeFolderId] : null;
 
   return (
-    <div className="relative w-full max-w-[1160px] mx-auto flex flex-col items-center">
+    <div className="relative w-full max-w-[1160px] mx-auto px-2 sm:px-4 flex flex-col items-center">
       {/* กรอบตัวละคร */}
       <div
         ref={containerRef}
-        className="relative w-full max-w-[560px] sm:max-w-[600px] aspect-square select-none"
+        className="relative w-full max-w-[420px] sm:max-w-[540px] lg:max-w-[600px] aspect-square select-none"
       >
         {/* Preload เฟรมหลับตา */}
         <div className="hidden">
@@ -213,10 +224,10 @@ export default function InteractiveAvatar({
                   )}deg) scale(1.06)`
                 : "translate3d(0, 0, 0) rotate(0deg) scale(1)",
             }}
-            className={`absolute top-[8%] z-[65] touch-none select-none cursor-grab active:cursor-grabbing ${
+            className={`absolute top-[4%] sm:top-[8%] z-[65] touch-none select-none cursor-grab active:cursor-grabbing ${
               thoughtSide === "right"
-                ? "right-[4%] sm:right-[6%]"
-                : "left-[4%] sm:left-[6%]"
+                ? "right-[2%] sm:right-[6%]"
+                : "left-[2%] sm:left-[6%]"
             } ${
               isDraggingThought
                 ? "transition-none"
@@ -226,26 +237,26 @@ export default function InteractiveAvatar({
           >
             {/* ตัวกล่องลอย */}
             <div className={!isDraggingThought ? "animate-thought-float" : ""}>
-              <div className="relative bg-white/95 backdrop-blur-xs border border-neutral-200/90 shadow-sm hover:shadow-md rounded-2xl px-3.5 py-1.5 min-w-[76px] sm:min-w-[92px] flex items-center justify-center transition-shadow">
-                <span className="text-xs sm:text-sm font-medium text-neutral-700 tracking-tight">
+              <div className="relative bg-white/95 backdrop-blur-xs border border-neutral-200/90 shadow-sm hover:shadow-md rounded-xl sm:rounded-2xl px-2.5 sm:px-3.5 py-1 sm:py-1.5 min-w-[68px] sm:min-w-[92px] flex items-center justify-center transition-shadow">
+                <span className="text-[11px] sm:text-sm font-medium text-neutral-700 tracking-tight">
                   {thoughtText}
                 </span>
                 <span
-                  className="inline-block w-[2px] h-3.5 ml-0.5 bg-primary animate-pulse"
+                  className="inline-block w-[1.5px] sm:w-[2px] h-3 sm:h-3.5 ml-0.5 bg-primary animate-pulse"
                   aria-hidden="true"
                 />
               </div>
 
-              {/* หางฟองความคิด (สลับด้านซ้าย-ขวาอัตโนมัติตามฝั่งที่ลอยอยู่) */}
+              {/* หางฟองความคิด */}
               {thoughtSide === "right" ? (
                 <>
-                  <span className="absolute -bottom-2 left-2.5 w-2.5 h-2.5 rounded-full bg-white border border-neutral-200/90 shadow-2xs" />
-                  <span className="absolute -bottom-4 left-0.5 w-1.5 h-1.5 rounded-full bg-white border border-neutral-200/90" />
+                  <span className="absolute -bottom-1.5 sm:-bottom-2 left-2 sm:left-2.5 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-white border border-neutral-200/90 shadow-2xs" />
+                  <span className="absolute -bottom-3 sm:-bottom-4 left-0.5 w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-white border border-neutral-200/90" />
                 </>
               ) : (
                 <>
-                  <span className="absolute -bottom-2 right-2.5 w-2.5 h-2.5 rounded-full bg-white border border-neutral-200/90 shadow-2xs" />
-                  <span className="absolute -bottom-4 right-0.5 w-1.5 h-1.5 rounded-full bg-white border border-neutral-200/90" />
+                  <span className="absolute -bottom-1.5 sm:-bottom-2 right-2 sm:right-2.5 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-white border border-neutral-200/90 shadow-2xs" />
+                  <span className="absolute -bottom-3 sm:-bottom-4 right-0.5 w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-white border border-neutral-200/90" />
                 </>
               )}
             </div>
@@ -319,26 +330,27 @@ export default function InteractiveAvatar({
           );
         })}
 
-        {/* Layer 7: Mini Speech Bubble */}
+        {/* Layer 7: Mini Speech Bubble (คุมขอบเขตไม่ให้ล้นออกนอกจอมือถือ) */}
         {activeBubble && (
           <div
             style={{
-              top: `calc(${activeBubble.top} - 38px)`,
-              left: activeBubble.left,
+              top: `max(8px, calc(${activeBubble.top} - 38px))`,
+              left: `clamp(8px, calc(${activeBubble.left} - 32px), calc(100% - 170px))`,
             }}
-            className="absolute -translate-x-1/4 z-[70] pointer-events-none animate-bounce"
+            className="absolute z-[70] pointer-events-none animate-bounce"
           >
-            <div className="bg-neutral-900/90 text-white text-[11px] sm:text-xs font-medium px-3 py-1.5 rounded-xl shadow-md whitespace-nowrap">
+            <div className="bg-neutral-900/95 text-white text-[10px] sm:text-xs font-medium px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl shadow-md max-w-[162px] sm:max-w-[230px] leading-snug text-center">
               {activeBubble.text}
             </div>
           </div>
         )}
       </div>
 
-      {/* Layer 8: การ์ดแฟ้ม */}
+      {/* Layer 8: การ์ดแฟ้ม (บนมือถือเรียงใต้โต๊ะตรงกลาง / บนจอคอมลอยตามตำแหน่ง cardPosition) */}
       {selectedFolder && (
         <div
-          className={`w-full flex justify-center lg:block lg:w-auto lg:absolute ${selectedFolder.cardPosition} z-[75]`}
+          ref={folderCardRef}
+          className={`w-full flex justify-center mt-2 sm:mt-3 lg:mt-0 lg:block lg:w-auto lg:absolute ${selectedFolder.cardPosition} z-[75]`}
         >
           <FolderPeekCard
             key={selectedFolder.id}

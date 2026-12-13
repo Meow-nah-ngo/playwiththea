@@ -3,29 +3,30 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { PROJECT_FOLDERS } from "@/components/projects/projectsData";
 import ProjectTrackFooter from "@/components/projects/ProjectTrackFooter";
 import ProjectTrackStage, {
   ProjectWithFolder,
 } from "@/components/projects/ProjectTrackStage";
+import { PROJECT_FOLDERS } from "@/components/projects/projectsData";
 
 function ProjectsExplorerContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const folderParam = searchParams.get("folder") || "all";
 
-  const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [mouseTilt, setMouseTilt] = useState<{ x: number; y: number }>({
-    x: 0,
-    y: 0,
-  });
-  const [hasInteracted, setHasInteracted] = useState<boolean>(false);
-  const [isAutoPlay, setIsAutoPlay] = useState<boolean>(true);
-  const [isStageHovered, setIsStageHovered] = useState<boolean>(false);
+  const [openedFolderId, setOpenedFolderId] = useState<string>(folderParam);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [hasInteracted, setHasInteracted] = useState(false);
+  const [isAutoPlay, setIsAutoPlay] = useState(true);
+  const [isStageHovered, setIsStageHovered] = useState(false);
+  const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
 
-  const touchStartX = useRef<number | null>(null);
-  const wheelLock = useRef<number>(0);
-  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wheelLockRef = useRef(0);
+
+  useEffect(() => {
+    setOpenedFolderId(folderParam);
+    setActiveIndex(0);
+  }, [folderParam]);
 
   const allProjects: ProjectWithFolder[] = useMemo(
     () =>
@@ -39,212 +40,197 @@ function ProjectsExplorerContent() {
     []
   );
 
-  const activeTracks: ProjectWithFolder[] = useMemo(() => {
-    if (!folderParam || folderParam === "all") return allProjects;
-    const folder = PROJECT_FOLDERS.find((f) => f.id === folderParam);
-    if (!folder) return allProjects;
-    return folder.projects.map((p) => ({
+  const currentTracks: ProjectWithFolder[] = useMemo(() => {
+    if (openedFolderId === "all") return allProjects;
+    const found = PROJECT_FOLDERS.find((f) => f.id === openedFolderId);
+    if (!found) return allProjects;
+    return found.projects.map((p) => ({
       ...p,
-      folderId: folder.id,
-      folderName: folder.name,
+      folderId: found.id,
+      folderName: found.name,
     }));
-  }, [folderParam, allProjects]);
+  }, [openedFolderId, allProjects]);
 
-  const total = activeTracks.length;
-  const currentProject = activeTracks[activeIndex] ?? activeTracks[0];
+  const activeFolderObj = useMemo(
+    () => PROJECT_FOLDERS.find((f) => f.id === openedFolderId),
+    [openedFolderId]
+  );
 
-  const currentFolderObj = PROJECT_FOLDERS.find((f) => f.id === folderParam);
-  const currentFolderTitle = currentFolderObj
-    ? currentFolderObj.name
-    : "All Selected Works";
-  const progressPercent = total > 0 ? ((activeIndex + 1) / total) * 100 : 0;
+  const activeProject = currentTracks[activeIndex] ?? currentTracks[0];
+  const total = currentTracks.length;
 
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [folderParam]);
+  const handleSelectFolder = useCallback(
+    (folderId: string) => {
+      setOpenedFolderId(folderId);
+      setActiveIndex(0);
+      router.replace(`/projects?folder=${folderId}`, { scroll: false });
+    },
+    [router]
+  );
 
-  const registerUserInteraction = useCallback(() => {
-    setHasInteracted(true);
-    if (resumeTimer.current) clearTimeout(resumeTimer.current);
-    setIsStageHovered(true);
-    resumeTimer.current = setTimeout(() => {
-      setIsStageHovered(false);
-    }, 6000);
-  }, []);
+  const handleWheel = useCallback(
+    (e: React.WheelEvent<HTMLDivElement>) => {
+      if (total <= 1) return;
+      const now = Date.now();
+      if (now - wheelLockRef.current < 320) return;
+      if (Math.abs(e.deltaY) < 12) return;
 
-  const handleNext = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % total);
-  }, [total]);
-
-  const handlePrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + total) % total);
-  }, [total]);
+      wheelLockRef.current = now;
+      setHasInteracted(true);
+      setActiveIndex((prev) =>
+        e.deltaY > 0 ? (prev + 1) % total : (prev - 1 + total) % total
+      );
+    },
+    [total]
+  );
 
   useEffect(() => {
     if (!isAutoPlay || isStageHovered || total <= 1) return;
-
-    const interval = setInterval(() => {
-      handleNext();
-    }, 4500);
-
-    return () => clearInterval(interval);
-  }, [isAutoPlay, isStageHovered, total, handleNext]);
-
-  const handleSwitchFolder = (folderId: string) => {
-    registerUserInteraction();
-    router.replace(`/projects?folder=${folderId}`);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const normX = (e.clientX / window.innerWidth - 0.5) * 2;
-    const normY = (e.clientY / window.innerHeight - 0.5) * 2;
-    setMouseTilt({ x: normX, y: normY });
-  };
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % total);
+    }, 3400);
+    return () => clearInterval(timer);
+  }, [isAutoPlay, isStageHovered, total]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") router.push("/#projects");
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-        registerUserInteraction();
-        handleNext();
-      }
-      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-        registerUserInteraction();
-        handlePrev();
+      if (e.key === "Escape") {
+        router.push("/#projects");
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        setHasInteracted(true);
+        setActiveIndex((prev) => (prev + 1) % total);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        setHasInteracted(true);
+        setActiveIndex((prev) => (prev - 1 + total) % total);
       }
     };
+
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [router, handleNext, handlePrev, registerUserInteraction]);
+  }, [total, router]);
 
-  const handleWheel = (e: React.WheelEvent) => {
-    const now = Date.now();
-    if (now - wheelLock.current < 320) return;
-    if (Math.abs(e.deltaY) > 12 || Math.abs(e.deltaX) > 12) {
-      wheelLock.current = now;
-      registerUserInteraction();
-      const delta =
-        Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      delta > 0 ? handleNext() : handlePrev();
-    }
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    setMouseTilt({ x, y });
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 36) {
-      registerUserInteraction();
-      diff > 0 ? handleNext() : handlePrev();
-    }
-    touchStartX.current = null;
-  };
+  const progressPercent = total > 0 ? ((activeIndex + 1) / total) * 100 : 0;
 
   return (
     <main
+      onWheel={handleWheel}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setMouseTilt({ x: 0, y: 0 })}
-      onWheel={handleWheel}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      className="h-screen w-full bg-background text-foreground flex flex-col justify-between overflow-hidden select-none animate-folder-pop"
+      className="fixed inset-0 z-50 bg-background text-foreground flex flex-col justify-between select-none overflow-hidden"
     >
-      {/* แถบบนของหน้า /projects (3-Column Editorial Header) */}
-      <header className="w-full max-w-7xl mx-auto px-6 sm:px-12 pt-6 pb-2 grid grid-cols-3 items-center z-30 shrink-0">
-        {/* 1. ซ้าย: ปุ่มกลับหน้าเลือกซองแฟ้ม */}
-        <div className="flex justify-start">
-          <Link
-            href="/#projects"
-            prefetch={false}
-            className="group inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-card/85 border border-border shadow-[2px_2px_0px_#dfd6c7] hover:border-foreground/40 text-espresso hover:text-foreground transition-all duration-300"
-          >
-            <span className="font-mono text-xs transition-transform duration-300 group-hover:-translate-x-0.5">
-              ←
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em]">
-              Folders
-            </span>
-          </Link>
-        </div>
-
-        {/* 2. กลาง: ชื่อแฟ้มปัจจุบันแบบ Editorial */}
-        <div className="flex flex-col items-center text-center">
-          <span className="hidden sm:block font-mono text-[9px] uppercase tracking-[0.25em] text-espresso/60">
-            Directory
-          </span>
-          <h1 className="font-serif italic text-2xl sm:text-3xl text-primary tracking-tight leading-none mt-0.5 truncate max-w-[200px] sm:max-w-xs">
-            {currentFolderTitle}
-          </h1>
-        </div>
-
-        {/* 3. ขวา: ปุ่ม Auto-play + ตัวเลขพร้อม Progress Bar */}
-        <div className="flex items-center justify-end gap-4 sm:gap-5">
-          <button
-            type="button"
-            onClick={() => setIsAutoPlay((prev) => !prev)}
-            title={isAutoPlay ? "Pause auto-cycle" : "Resume auto-cycle"}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-card/85 border border-border hover:border-foreground/40 font-mono text-[10px] uppercase tracking-[0.18em] text-espresso hover:text-foreground transition-all cursor-pointer"
-          >
-            <span
-              className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                isAutoPlay ? "bg-primary animate-pulse" : "bg-espresso/30"
-              }`}
-            />
-            <span className="hidden sm:inline">
-              {isAutoPlay ? "Auto" : "Paused"}
-            </span>
-          </button>
-
-          {/* ตัวเลขลำดับ + เส้น Progress Bar ด้านล่าง */}
-          <div className="flex flex-col items-end gap-1.5">
-            <span className="font-mono text-xs tracking-[0.2em] text-foreground font-medium">
-              {String(activeIndex + 1).padStart(2, "0")}
-              <span className="text-espresso/40 mx-1">/</span>
-              {String(total).padStart(2, "0")}
-            </span>
-
-            <div className="w-16 sm:w-20 h-[2px] bg-border rounded-full overflow-hidden">
-              <div
-                className="h-full bg-foreground transition-all duration-500 ease-out"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
+      {/* =========================================================
+          Header: แยกจัดวางบนมือถือ (< md) กับจอคอม (md ขึ้นไป) ไม่ให้ทับกัน
+      ========================================================= */}
+      <header className="w-full shrink-0 px-4 sm:px-8 md:px-12 pt-4 pb-2 md:py-0 md:h-20 flex flex-col md:grid md:grid-cols-3 md:items-center gap-2.5 md:gap-4 z-30">
+        {/* แถวบนบนมือถือ (และคอลัมน์ซ้าย/ขวาบนจอคอม) */}
+        <div className="flex items-center justify-between md:contents">
+          {/* ซ้าย: ปุ่มกลับไปหน้าแฟ้ม */}
+          <div className="flex items-center justify-start">
+            <Link
+              href="/#projects"
+              className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card/90 border border-border shadow-[2px_2px_0px_#dfd6c7] hover:-translate-y-0.5 font-mono text-[11px] uppercase tracking-widest text-espresso hover:text-foreground transition-all duration-200"
+            >
+              <span className="transition-transform duration-300 group-hover:-translate-x-1">
+                ←
+              </span>
+              <span>Folders</span>
+            </Link>
           </div>
+
+          {/* กลาง (แสดงตรงนี้เฉพาะจอคอม md ขึ้นไป) */}
+          <div className="hidden md:flex flex-col items-center justify-center text-center min-w-0">
+            <h1
+              className="font-serif italic text-3xl lg:text-4xl font-normal tracking-tight truncate max-w-full"
+              style={{ color: activeFolderObj?.tabColor || "var(--foreground)" }}
+            >
+              {activeFolderObj ? activeFolderObj.name : "All Selected Works"}
+            </h1>
+          </div>
+
+          {/* ขวา: ตัวเลขลำดับ + แถบ Progress + ปุ่ม Autoplay */}
+          <div className="flex items-center justify-end gap-2.5 sm:gap-3.5">
+            <div className="flex flex-col items-end">
+              <span className="font-mono text-xs tracking-widest text-foreground tabular-nums">
+                {String(activeIndex + 1).padStart(2, "0")}{" "}
+                <span className="text-espresso/45">/</span>{" "}
+                {String(total).padStart(2, "0")}
+              </span>
+              <div className="w-16 sm:w-20 h-[2px] bg-border rounded-full overflow-hidden mt-1">
+                <div
+                  className="h-full bg-foreground transition-all duration-500 ease-out"
+                  style={{ width: `${progressPercent}%` }}
+                />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsAutoPlay((prev) => !prev)}
+              title={isAutoPlay ? "Pause autoplay" : "Play autoplay"}
+              className="w-8 h-8 rounded-full bg-card/90 border border-border shadow-[2px_2px_0px_#dfd6c7] flex items-center justify-center text-espresso hover:text-foreground transition-colors cursor-pointer"
+            >
+              <span className="w-2 h-2 rounded-full bg-current" />
+            </button>
+          </div>
+        </div>
+
+        {/* ชื่อหมวดหมู่เต็มบรรทัดสำหรับจอมือถือ (< md) ไม่ทับปุ่มซ้าย-ขวา */}
+        <div className="md:hidden flex items-center justify-center text-center pt-0.5">
+          <h1
+            className="font-serif italic text-2xl font-normal tracking-tight leading-none"
+            style={{ color: activeFolderObj?.tabColor || "var(--foreground)" }}
+          >
+            {activeFolderObj ? activeFolderObj.name : "All Selected Works"}
+          </h1>
         </div>
       </header>
 
-      {/* เวทีแทร็ก 3D ตรงกลาง + ฟิลเตอร์ด้านขวา */}
-      <ProjectTrackStage
-        tracks={activeTracks}
-        activeIndex={activeIndex}
-        openedFolderId={folderParam}
-        mouseTilt={mouseTilt}
-        hasInteracted={hasInteracted}
-        onSelectIndex={(idx) => {
-          registerUserInteraction();
-          setActiveIndex(idx);
-        }}
-        onSelectFolder={handleSwitchFolder}
-        onHoverStageChange={setIsStageHovered}
-      />
+      {/* เวทีแสดงผลงาน */}
+      {activeProject && (
+        <ProjectTrackStage
+          tracks={currentTracks}
+          activeIndex={activeIndex}
+          openedFolderId={openedFolderId}
+          mouseTilt={mouseTilt}
+          hasInteracted={hasInteracted}
+          onSelectIndex={(idx) => {
+            setHasInteracted(true);
+            setActiveIndex(idx);
+          }}
+          onSelectFolder={handleSelectFolder}
+          onHoverStageChange={setIsStageHovered}
+        />
+      )}
 
-      {/* แถบ Footer ล็อกความสูงคงที่ */}
-      {currentProject && (
+      {/* แถบข้อมูลด้านล่าง (ซ่อนอัตโนมัติบนจอมือถือ เพราะแสดงในการ์ดแล้ว) */}
+      {activeProject && (
         <ProjectTrackFooter
-          project={currentProject}
-          openedFolderId={folderParam}
+          project={activeProject}
+          openedFolderId={openedFolderId}
         />
       )}
     </main>
   );
 }
 
-export default function ProjectsExplorerPage() {
+export default function ProjectsPage() {
   return (
-    <Suspense fallback={<div className="h-screen w-full bg-background" />}>
+    <Suspense
+      fallback={
+        <div className="fixed inset-0 bg-background flex items-center justify-center font-mono text-xs uppercase tracking-widest text-espresso">
+          Loading Archive...
+        </div>
+      }
+    >
       <ProjectsExplorerContent />
     </Suspense>
   );

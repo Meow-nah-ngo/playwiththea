@@ -11,10 +11,10 @@ export default function ProjectTrackFooter({
   openedFolderId,
 }: ProjectTrackFooterProps) {
   return (
-    <footer className="w-full shrink-0 h-auto sm:h-[176px] border-t border-border bg-card/90 backdrop-blur-sm px-6 sm:px-12 py-5 z-30 flex items-center">
+    <footer className="hidden md:flex w-full shrink-0 h-[176px] border-t border-border bg-card/90 backdrop-blur-sm px-8 lg:px-12 py-5 z-30 items-center">
       <div
         key={project.id}
-        className="w-full max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-5 animate-folder-pop"
+        className="w-full max-w-7xl mx-auto flex flex-row items-end justify-between gap-5 animate-folder-pop"
       >
         {/* ฝั่งซ้าย: ข้อมูลโปรเจกต์ */}
         <div className="flex-1 min-w-0 text-left">
@@ -22,11 +22,11 @@ export default function ProjectTrackFooter({
             <span>{project.year}</span>
             <span>/</span>
             <span>{project.folderName}</span>
-            <span className="hidden md:inline">/</span>
-            <span className="hidden md:inline truncate">{project.role}</span>
+            <span>/</span>
+            <span className="truncate">{project.role}</span>
           </div>
 
-          <h3 className="font-serif italic text-3xl sm:text-5xl text-foreground font-normal tracking-tight mt-1 truncate">
+          <h3 className="font-serif italic text-4xl lg:text-5xl text-foreground font-normal tracking-tight mt-1 truncate">
             {project.title}
           </h3>
 
@@ -36,8 +36,8 @@ export default function ProjectTrackFooter({
         </div>
 
         {/* ฝั่งขวา: Tech Stack + ลิงก์อ่านรายละเอียด */}
-        <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between gap-3.5 shrink-0">
-          <p className="hidden md:block font-mono text-[11px] tracking-wide text-espresso/70">
+        <div className="flex flex-col items-end justify-between gap-3.5 shrink-0">
+          <p className="font-mono text-[11px] tracking-wide text-espresso/70">
             {project.tags.join("  ·  ")}
           </p>
 
