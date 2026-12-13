@@ -42,7 +42,7 @@ export default function ProfileSection() {
             </div>
           </div>
 
-          <span className="w-[240px] text-center font-mono text-[11px] text-neutral-400 -mt-4">
+          <span className="w-[350px] text-center font-mono text-[11px] text-neutral-400 -mt-4">
             drag to swing · tap to flip
           </span>
         </div>

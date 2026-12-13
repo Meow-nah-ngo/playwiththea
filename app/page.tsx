@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import InteractiveAvatar from "@/components/avatar/InteractiveAvatar";
 import ProfileSection from "@/components/ProfileSection";
+import ProjectSection from "@/components/ProjectSection";
 
 const GREETINGS = [
   "Hello!",
@@ -66,6 +67,7 @@ export default function Home() {
         </div>
       </main>
         <ProfileSection />
+        <ProjectSection />
     </div>
   );
 }
