@@ -1,20 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const CONTACT_DATA = {
   email: "thitaree.lumsan@gmail.com",
-  cvUrl: "/resume.pdf",
+  cvUrl: "/PDF/Resume.pdf",
   polaroidImage: "/desk-polaroid.png",
   socials: [
     {
       label: "GitHub",
-      href: "https://github.com/",
+      href: "https://github.com/Meow-nah-ngo",
       pillClass: "bg-[#f4e1e0]/85 hover:bg-[#f4e1e0]",
     },
     {
       label: "LinkedIn",
-      href: "https://linkedin.com/",
+      href: "https://www.linkedin.com/in/thitaree-lumsan-012b93325/",
       pillClass: "bg-[#e6e2f0]/85 hover:bg-[#e6e2f0]",
     },
   ],
@@ -24,6 +24,33 @@ export default function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [polaroidErr, setPolaroidErr] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [bkkYear, setBkkYear] = useState<string>("2026");
+  const [bkkTime, setBkkTime] = useState<string>("");
+
+  useEffect(() => {
+    const updateBangkokTime = () => {
+      const now = new Date();
+      const yearStr = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Bangkok",
+        year: "numeric",
+      }).format(now);
+
+      const timeStr = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Bangkok",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).format(now);
+
+      setBkkYear(yearStr);
+      setBkkTime(timeStr);
+    };
+
+    updateBangkokTime();
+    const timer = setInterval(updateBangkokTime, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -49,7 +76,7 @@ export default function ContactSection() {
       onMouseLeave={() => setTilt({ x: 0, y: 0 })}
       className="relative w-full max-w-7xl mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-12 sm:pb-16 flex flex-col justify-between min-h-[85vh] overflow-x-clip"
     >
-      {/* หัวข้อ Section 03 + ป้ายสถานะ (เว้นระยะห่างด้านล่างชัดเจน ไม่ทับ Collage) */}
+      {/* หัวข้อ Section 03 + ป้ายสถานะ & เวลาจริงที่ไทย (Asia/Bangkok) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 w-full z-20 mb-12 sm:mb-8">
         <div className="flex flex-row items-center justify-start gap-3">
           <h1 className="text-foreground font-medium text-5xl sm:text-7xl">
@@ -64,13 +91,13 @@ export default function ContactSection() {
 
         <div className="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e5ede2] border border-border shadow-[2px_2px_0px_#dfd6c7]">
           <span className="w-2 h-2 rounded-full bg-[#6b8e63] animate-pulse" />
-          <span className="font-mono text-[10px] sm:text-[11px] text-espresso tracking-wider uppercase">
-            Open to projects · BKK
+          <span className="font-mono text-[10px] sm:text-[11px] text-espresso tracking-wider uppercase tabular-nums">
+            Open to projects · BKK{bkkTime ? ` ${bkkTime}` : ""}
           </span>
         </div>
       </div>
 
-      {/* เวทีกลาง: Scrapbook Collage + let's talk (เพิ่มระยะหายใจบน-ล่าง) */}
+      {/* เวทีกลาง: Scrapbook Collage + let's talk */}
       <div className="relative my-auto py-12 sm:py-24 flex flex-col items-center text-center max-w-4xl mx-auto w-full">
         {/* === เลเยอร์พื้นหลัง Scrapbook Collage === */}
         <div
@@ -139,13 +166,13 @@ export default function ContactSection() {
               {/* เทปตารางด้านบน */}
               <div className="hidden sm:block absolute -top-3 left-8 w-16 h-4 -rotate-3 bg-[#e6dccb]/85 border border-espresso/10" />
 
-              {/* ตราประทับวงกลม PLAYWITHTHEA 2026 STUDIO */}
+              {/* ตราประทับวงกลม PLAYWITHTHEA ปีปัจจุบัน STUDIO */}
               <div className="absolute -top-3.5 sm:-top-5 -right-2 sm:-right-5 w-11 h-11 sm:w-20 sm:h-20 rotate-12 rounded-full bg-card/95 border border-espresso/45 flex flex-col items-center justify-center text-espresso shadow-xs">
                 <span className="font-mono text-[4px] sm:text-[7px] tracking-widest uppercase">
                   PLAYWITHTHEA
                 </span>
-                <span className="font-mono text-[7px] sm:text-xs font-semibold sm:my-0.5">
-                  2026
+                <span className="font-mono text-[7px] sm:text-xs font-semibold sm:my-0.5 tabular-nums">
+                  {bkkYear}
                 </span>
                 <span className="font-mono text-[4px] sm:text-[7px] tracking-widest uppercase">
                   STUDIO
@@ -186,8 +213,7 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* === Doodle วาดเส้น (แสดงเฉพาะจอ sm ขึ้นไป เพื่อไม่ให้มือถืออึดอัด) === */}
-            {/* แก้วกาแฟ (ซ้ายบน) */}
+            {/* === Doodle วาดเส้น === */}
             <svg
               viewBox="0 0 48 48"
               className="hidden sm:block absolute -left-8 top-10 w-11 h-11 text-espresso/75"
@@ -202,7 +228,6 @@ export default function ContactSection() {
               <path d="M9 38h26" />
             </svg>
 
-            {/* กิ่งใบไม้ (ซ้ายล่าง) */}
             <svg
               viewBox="0 0 48 48"
               className="hidden sm:block absolute -left-6 bottom-6 w-12 h-12 text-[#6b7c65]"
@@ -217,7 +242,6 @@ export default function ContactSection() {
               <path d="M22 32c5-1 8 2 7 5-3 2-7 0-7-5Z" fill="#dce5d8" />
             </svg>
 
-            {/* โน้ตบุ๊กจิ๋ว (ด้านบนเหนือคำว่า let's) */}
             <svg
               viewBox="0 0 56 44"
               className="hidden sm:block absolute left-[41%] -top-7 w-12 h-10 -rotate-6 text-espresso/80"
@@ -230,7 +254,6 @@ export default function ContactSection() {
               <path d="M6 28h44l-3 5H9l-3-5Z" fill="#f5efe4" />
             </svg>
 
-            {/* กล้องถ่ายรูป (ด้านล่างใต้คำว่า let's) */}
             <svg
               viewBox="0 0 52 40"
               className="hidden sm:block absolute left-[40%] bottom-4 w-11 h-9 rotate-3 text-espresso/80"
@@ -244,7 +267,6 @@ export default function ContactSection() {
               <circle cx="26" cy="22" r="3" />
             </svg>
 
-            {/* น้องแมวเหมียว (ด้านล่างใต้คำว่า talk) */}
             <svg
               viewBox="0 0 54 50"
               className="hidden sm:block absolute right-[27%] bottom-2 w-12 h-11 text-espresso/80"
@@ -264,7 +286,6 @@ export default function ContactSection() {
               <path d="M10 24h5M10 27h5M39 24h5M39 27h5" />
             </svg>
 
-            {/* โคมไฟตั้งโต๊ะ (ขวา) */}
             <svg
               viewBox="0 0 48 52"
               className="hidden sm:block absolute -right-7 top-16 w-11 h-12 text-espresso/75"
@@ -279,7 +300,7 @@ export default function ContactSection() {
               <path d="M18 40h18" />
             </svg>
 
-            {/* === ประกายดาว ✦ วางในพื้นที่ว่างรอบนอก === */}
+            {/* === ประกายดาว ✦ === */}
             <span className="absolute -left-2 sm:-left-12 -top-3 text-espresso/50 text-xs sm:text-base">
               ✦
             </span>
@@ -303,7 +324,7 @@ export default function ContactSection() {
         </div>
       </div>
 
-      {/* คำโปรย + ปุ่มแคปซูล 4 ปุ่มด้านล่าง (เว้นระยะห่างจาก Collage ชัดเจน) */}
+      {/* คำโปรย + ปุ่มแคปซูล 4 ปุ่มด้านล่าง */}
       <div className="relative z-20 mt-8 sm:mt-4 flex flex-col items-center text-center max-w-2xl mx-auto pb-8 sm:pb-10">
         <p className="font-sans text-xs sm:text-base text-espresso/90 leading-relaxed max-w-xs sm:max-w-lg">
           Open to full-stack development, UX/UI design, and data-driven product
@@ -345,9 +366,11 @@ export default function ContactSection() {
         </div>
       </div>
 
-      {/* Footer ปิดท้าย */}
-      <footer className="relative z-20 w-full pt-5 sm:pt-6 border-t border-border/70 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] text-espresso/70">
-        <span>© 2026 Thitaree Lumsan · Bangkok</span>
+      {/* Footer ปิดท้าย (ปี & เวลาจริงที่กรุงเทพฯ) */}
+      <footer className="relative z-20 w-full pt-5 sm:pt-6 border-t border-border/70 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] text-espresso/70 tabular-nums">
+        <span>
+          © {bkkYear} Thitaree Lumsan · Bangkok{bkkTime ? ` (${bkkTime} ICT)` : ""}
+        </span>
 
         <button
           type="button"

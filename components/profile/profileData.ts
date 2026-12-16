@@ -1,5 +1,5 @@
 export const SOCIAL_LINKS = {
-  cvUrl: "/cv/Thitaree_Lumsan_CV.pdf", // Put your PDF inside public/cv/ or paste a Google Drive URL
+  cvUrl: "/PDF/Resume.pdf", // Put your PDF inside public/cv/ or paste a Google Drive URL
   github: "https://github.com/Meow-nah-ngo",
   linkedin: "https://www.linkedin.com/in/thitaree-lumsan-012b93325/", 
 };
