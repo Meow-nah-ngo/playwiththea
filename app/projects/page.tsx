@@ -96,11 +96,11 @@ function ProjectsExplorerContent() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         router.push("/#projects");
-      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      } else if (total > 0 && (e.key === "ArrowRight" || e.key === "ArrowDown")) {
         e.preventDefault();
         setHasInteracted(true);
         setActiveIndex((prev) => (prev + 1) % total);
-      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      } else if (total > 0 && (e.key === "ArrowLeft" || e.key === "ArrowUp")) {
         e.preventDefault();
         setHasInteracted(true);
         setActiveIndex((prev) => (prev - 1 + total) % total);
@@ -156,11 +156,11 @@ function ProjectsExplorerContent() {
             </h1>
           </div>
 
-          {/* ขวา: ตัวเลขลำดับ + แถบ Progress + ปุ่ม Autoplay */}
+          {/* ขวา: ตัวเลขลำดับ (00 / 00 เมื่อไม่มีโปรเจกต์) + แถบ Progress + ปุ่ม Autoplay */}
           <div className="flex items-center justify-end gap-2.5 sm:gap-3.5">
             <div className="flex flex-col items-end">
               <span className="font-mono text-xs tracking-widest text-foreground tabular-nums">
-                {String(activeIndex + 1).padStart(2, "0")}{" "}
+                {total > 0 ? String(activeIndex + 1).padStart(2, "0") : "00"}{" "}
                 <span className="text-espresso/45">/</span>{" "}
                 {String(total).padStart(2, "0")}
               </span>
@@ -194,8 +194,8 @@ function ProjectsExplorerContent() {
         </div>
       </header>
 
-      {/* เวทีแสดงผลงาน */}
-      {activeProject && (
+      {/* เวทีแสดงผลงาน หรือ หน้าแจ้งเตือนเมื่อหมวดหมู่นั้นยังไม่มีโปรเจกต์ */}
+      {total > 0 && activeProject ? (
         <ProjectTrackStage
           tracks={currentTracks}
           activeIndex={activeIndex}
@@ -209,10 +209,49 @@ function ProjectsExplorerContent() {
           onSelectFolder={handleSelectFolder}
           onHoverStageChange={setIsStageHovered}
         />
+      ) : (
+        <div className="flex-1 w-full flex flex-col items-center justify-center px-6 text-center animate-folder-pop">
+          <div className="max-w-md w-full rounded-2xl bg-card/85 border border-border shadow-[0_14px_32px_-12px_rgba(58,50,45,0.1)] p-8 sm:p-10 flex flex-col items-center">
+            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-espresso/60">
+              ARCHIVE · 00
+            </span>
+
+            <h2 className="font-serif italic text-3xl sm:text-4xl text-foreground mt-2">
+              Coming Soon
+            </h2>
+
+            <p className="font-sans text-xs sm:text-sm text-espresso/85 leading-relaxed mt-3">
+              No projects have been published in{" "}
+              <span className="font-medium text-foreground">
+                {activeFolderObj ? activeFolderObj.name : "this folder"}
+              </span>{" "}
+              yet. Check back soon or explore other selected works.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+              {openedFolderId !== "all" && (
+                <button
+                  type="button"
+                  onClick={() => handleSelectFolder("all")}
+                  className="px-4 py-2 rounded-full bg-foreground text-card font-mono text-[11px] uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
+                >
+                  View All Works →
+                </button>
+              )}
+
+              <Link
+                href="/#projects"
+                className="px-4 py-2 rounded-full bg-background border border-border font-mono text-[11px] uppercase tracking-widest text-espresso hover:text-foreground transition-colors"
+              >
+                Back to Folders
+              </Link>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* แถบข้อมูลด้านล่าง (ซ่อนอัตโนมัติบนจอมือถือ เพราะแสดงในการ์ดแล้ว) */}
-      {activeProject && (
+      {total > 0 && activeProject && (
         <ProjectTrackFooter
           project={activeProject}
           openedFolderId={openedFolderId}
