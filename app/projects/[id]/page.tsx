@@ -5,6 +5,7 @@ import {
 } from "@/components/projects/CaseStudyNav";
 import { PROJECT_FOLDERS } from "@/components/projects/projectsData";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
+import { FadeImage } from "@/components/ui/FadeImage";
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>;
@@ -75,7 +76,7 @@ export default async function ProjectCaseStudyPage({
           style={{ backgroundColor: `${project.accentColor}28` }}
         >
           {project.coverImage && (
-            <img
+            <FadeImage
               src={project.coverImage}
               alt={project.title}
               className="w-full h-full object-cover"

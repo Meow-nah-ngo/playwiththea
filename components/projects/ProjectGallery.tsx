@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { FadeImage } from "@/components/ui/FadeImage";
 
 interface ProjectGalleryProps {
   images: string[];
@@ -119,7 +120,7 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
                 displayedImages.length === 3 && idx === 0 ? "row-span-2" : ""
               }`}
             >
-              <img
+              <FadeImage
                 src={imgUrl}
                 alt={`${title} screen ${idx + 1}`}
                 className="w-full h-full object-cover transition-transform duration-500 ease-out sm:group-hover:scale-105"
@@ -169,10 +170,11 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
               onClick={(e) => e.stopPropagation()}
               className="flex-1 w-full max-w-5xl mx-auto min-h-0 my-4 flex items-center justify-center"
             >
-              <img
+              <FadeImage
                 src={validImages[selectedIndex]}
                 alt={`${title} view ${selectedIndex + 1}`}
-                className="w-auto h-auto min-w-[280px] sm:min-w-[480px] max-w-full max-h-[72vh] object-contain rounded-xl shadow-2xl bg-card"
+                wrapperClassName="w-auto h-auto max-w-full max-h-[72vh] rounded-xl shadow-2xl bg-card flex items-center justify-center"
+                className="w-auto h-auto min-w-[280px] sm:min-w-[480px] max-w-full max-h-[72vh] object-contain"
               />
             </div>
 
@@ -193,7 +195,7 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
                         : "border-transparent opacity-45 hover:opacity-85"
                     }`}
                   >
-                    <img
+                    <FadeImage
                       src={thumbUrl}
                       alt={`Thumbnail ${idx + 1}`}
                       className="w-full h-full object-cover"
