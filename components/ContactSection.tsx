@@ -20,35 +20,45 @@ const CONTACT_DATA = {
   ],
 };
 
+interface BangkokClock {
+  year: string;
+  hour: string;
+  minute: string;
+  isLateNight: boolean;
+}
+
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [polaroidErr, setPolaroidErr] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [bkkYear, setBkkYear] = useState<string>("2026");
-  const [bkkTime, setBkkTime] = useState<string>("");
+  const [clock, setClock] = useState<BangkokClock | null>(null);
 
   useEffect(() => {
     const updateBangkokTime = () => {
       const now = new Date();
-      const yearStr = new Intl.DateTimeFormat("en-US", {
+      const parts = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Asia/Bangkok",
         year: "numeric",
-      }).format(now);
-
-      const timeStr = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Bangkok",
         hour: "2-digit",
         minute: "2-digit",
-        second: "2-digit",
         hour12: false,
-      }).format(now);
+      }).formatToParts(now);
 
-      setBkkYear(yearStr);
-      setBkkTime(timeStr);
+      const year = parts.find((p) => p.type === "year")?.value ?? "2026";
+      const hour = parts.find((p) => p.type === "hour")?.value ?? "12";
+      const minute = parts.find((p) => p.type === "minute")?.value ?? "00";
+      const hourNum = Number(hour);
+
+      setClock({
+        year,
+        hour,
+        minute,
+        isLateNight: hourNum >= 23 || hourNum < 7,
+      });
     };
 
     updateBangkokTime();
-    const timer = setInterval(updateBangkokTime, 1000);
+    const timer = setInterval(updateBangkokTime, 15000);
     return () => clearInterval(timer);
   }, []);
 
@@ -76,7 +86,7 @@ export default function ContactSection() {
       onMouseLeave={() => setTilt({ x: 0, y: 0 })}
       className="relative w-full max-w-7xl mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-12 sm:pb-16 flex flex-col justify-between min-h-[85vh] overflow-x-clip"
     >
-      {/* หัวข้อ Section 03 + ป้ายสถานะ & เวลาจริงที่ไทย (Asia/Bangkok) */}
+      {/* หัวข้อ Section 03 + ป้ายตั๋วเวลาท้องถิ่นสไตล์ Stationery */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 w-full z-20 mb-12 sm:mb-8">
         <div className="flex flex-row items-center justify-start gap-3">
           <h1 className="text-foreground font-medium text-5xl sm:text-7xl">
@@ -89,11 +99,27 @@ export default function ContactSection() {
           </div>
         </div>
 
-        <div className="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e5ede2] border border-border shadow-[2px_2px_0px_#dfd6c7]">
-          <span className="w-2 h-2 rounded-full bg-[#6b8e63] animate-pulse" />
-          <span className="font-mono text-[10px] sm:text-[11px] text-espresso tracking-wider uppercase tabular-nums">
-            Open to projects · BKK{bkkTime ? ` ${bkkTime}` : ""}
+        {/* ป้ายสถานะแบบป้ายกระดาษคั่นหนังสือ (ลดความแข็งแบบ SaaS) */}
+        <div className="self-start sm:self-auto inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-[#fbf8f1] border border-border shadow-[2px_2px_0px_#dfd6c7]">
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              clock?.isLateNight ? "bg-[#c89d6c]" : "bg-[#6b8e63]"
+            }`}
+          />
+          <span className="font-mono text-[10px] sm:text-[11px] text-espresso tracking-wider uppercase">
+            {clock?.isLateNight ? "After hours" : "Open to projects"}
           </span>
+
+          {clock && (
+            <>
+              <span className="h-3 w-[1px] bg-border" aria-hidden="true" />
+              <span className="font-mono text-[10px] sm:text-[11px] text-foreground/85 tracking-wider tabular-nums">
+                BKK {clock.hour}
+                <span className="animate-pulse">:</span>
+                {clock.minute}
+              </span>
+            </>
+          )}
         </div>
       </div>
 
@@ -172,7 +198,7 @@ export default function ContactSection() {
                   PLAYWITHTHEA
                 </span>
                 <span className="font-mono text-[7px] sm:text-xs font-semibold sm:my-0.5 tabular-nums">
-                  {bkkYear}
+                  {clock?.year ?? "2026"}
                 </span>
                 <span className="font-mono text-[4px] sm:text-[7px] tracking-widest uppercase">
                   STUDIO
@@ -366,11 +392,9 @@ export default function ContactSection() {
         </div>
       </div>
 
-      {/* Footer ปิดท้าย (ปี & เวลาจริงที่กรุงเทพฯ) */}
+      {/* Footer ปิดท้าย (คลีนๆ ไม่ซ้ำซ้อน) */}
       <footer className="relative z-20 w-full pt-5 sm:pt-6 border-t border-border/70 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] text-espresso/70 tabular-nums">
-        <span>
-          © {bkkYear} Thitaree Lumsan · Bangkok{bkkTime ? ` (${bkkTime} ICT)` : ""}
-        </span>
+        <span>© {clock?.year ?? "2026"} Thitaree Lumsan · Bangkok, TH</span>
 
         <button
           type="button"
