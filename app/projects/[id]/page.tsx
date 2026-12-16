@@ -4,6 +4,7 @@ import {
   CaseStudyNextLink,
 } from "@/components/projects/CaseStudyNav";
 import { PROJECT_FOLDERS } from "@/components/projects/projectsData";
+import { ProjectGallery } from "@/components/projects/ProjectGallery";
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>;
@@ -66,11 +67,13 @@ export default async function ProjectCaseStudyPage({
           className="mt-10 w-full aspect-[16/9] rounded-2xl border border-border bg-card shadow-cozy overflow-hidden flex items-center justify-center"
           style={{ backgroundColor: `${project.accentColor}28` }}
         >
-          <img
-            src={project.coverImage}
-            alt={project.title}
-            className="w-full h-full object-cover"
-          />
+          {project.coverImage && (
+            <img
+              src={project.coverImage}
+              alt={project.title}
+              className="w-full h-full object-cover"
+            />
+          )}
         </div>
 
         {/* Layout 2 คอลัมน์ */}
@@ -156,16 +159,7 @@ export default async function ProjectCaseStudyPage({
             <h2 className="font-mono text-[11px] uppercase tracking-widest text-espresso/65 mb-6">
               Screens & Gallery
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {project.galleryImages.map((imgUrl, idx) => (
-                <img
-                  key={idx}
-                  src={imgUrl}
-                  alt={`${project.title} preview ${idx + 1}`}
-                  className="w-full aspect-[16/10] object-cover rounded-xl border border-border shadow-cozy"
-                />
-              ))}
-            </div>
+            <ProjectGallery images={project.galleryImages} title={project.title} />
           </section>
         )}
 
