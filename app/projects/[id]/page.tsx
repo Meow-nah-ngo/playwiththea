@@ -11,9 +11,16 @@ interface ProjectPageProps {
 }
 
 export function generateStaticParams() {
-  return PROJECT_FOLDERS.flatMap((folder) =>
-    folder.projects.map((project) => ({ id: project.id }))
+  const params = PROJECT_FOLDERS.flatMap((folder) =>
+    (folder.projects || []).map((project) => ({ id: project.id }))
   );
+
+  // ป้องกัน Next.js Build Error กรณีรายการโปรเจกต์ว่าง (0 รายการ)
+  if (params.length === 0) {
+    return [{ id: "placeholder" }];
+  }
+
+  return params;
 }
 
 export default async function ProjectCaseStudyPage({
