@@ -144,5 +144,109 @@
       "/projects/hris-portal/2.png",
       "/projects/hris-portal/3.png"
     ]
+  },
+  {
+    "id": "regret-purchase-analyzer",
+    "folderId": "fullstack",
+    "title": "suedeemai.com",
+    "year": "2026",
+    "role": "Product Designer & Full-stack Developer",
+    "summary": "A purchase decision-support platform that helps users evaluate spending habits, understand the real cost of purchases, and reduce impulsive buying through data-driven insights.",
+    "tags": [
+      "Next.js",
+      "React",
+      "JavaScript",
+      "CSS",
+      "AI Integration",
+      "Rule-based"
+    ],
+    "coverImage": "/projects/regret-purchase-analyzer/1.png",
+    "accentColor": "#A6A0C8",
+    "overview": "Designed a purchase decision-support platform that encourages more mindful spending by helping users evaluate whether a product is truly worth buying before making a purchase.\n\nThe system analyzes purchase-related factors such as product price, purchasing motivation, budget constraints, and usage expectations to calculate a Regret Score. It translates monetary costs into relatable comparisons, such as equivalent meals and working hours, helping users better understand the real value of their spending.\n\nThe platform also incorporates an AI-powered REALITY CHECK feature that provides personalized feedback and challenges users to reflect on their purchasing decisions. The goal is to turn impulsive buying into more intentional and informed decisions through interactive analysis and data visualization.",
+    "highlights": [
+      "Regret Score Calculation",
+      "Purchase Decision Analysis",
+      "AI-powered REALITY CHECK",
+      "Spending Behavior Insights",
+      "Cost-to-Value Comparison",
+      "Data Visualization",
+      "UX/UI Design"
+    ],
+    "galleryImages": [
+      "/projects/regret-purchase-analyzer/2.png",
+      "/projects/regret-purchase-analyzer/3.png",
+      "/projects/regret-purchase-analyzer/4.png",
+      "/projects/regret-purchase-analyzer/5.png"
+    ],
+    "liveUrl": "https://suedeemai.vercel.app/",
+    "githubUrl": "https://github.com/Meow-nah-ngo/suedeemai.com"
+  },
+  {
+    "id": "learning-platform",
+    "folderId": "uxui",
+    "title": "Interactive Learning Platform",
+    "year": "2026",
+    "role": "UX/UI Designer & Frontend Developer",
+    "summary": "An interactive e-learning platform designed to deliver engaging digital learning experiences through intuitive interfaces and thoughtful visual design.",
+    "tags": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "UX/UI Design",
+      "Frontend Development"
+    ],
+    "coverImage": "/projects/learning-platform/1.png",
+    "accentColor": "#E5B99B",
+    "overview": "Designed and developed an interactive e-learning web application with a focus on user experience, visual identity, and engaging learning interactions. Worked on branding, interface design, and frontend implementation to transform learning requirements into an accessible and user-friendly digital experience. The project emphasized frontend functionality and interactive elements without requiring a backend system.",
+    "highlights": [
+      "UX/UI Design",
+      "Visual Branding",
+      "Interactive Learning Experience",
+      "Frontend Development",
+      "Responsive Interface Design"
+    ],
+    "galleryImages": [
+      "/projects/learning-platform/2.png",
+      "/projects/learning-platform/3.png"
+    ],
+    "liveUrl": "https://e-learning-front-end-nu.vercel.app/",
+    "githubUrl": "https://github.com/Meow-nah-ngo/E-learning-Front-end"
+  },
+  {
+    "id": "ari-lpr-fast-track",
+    "folderId": "aidata",
+    "title": "Ari LPR – Fast Track",
+    "year": "2023",
+    "role": "AI Project Developer",
+    "summary": "An AI-powered License Plate Recognition solution developed for a smart access and vehicle identification concept.",
+    "tags": [
+      "Python",
+      "Artificial Intelligence",
+      "Computer Vision",
+      "OCR",
+      "Object Detection"
+    ],
+    "coverImage": "/projects/ari-lpr-fast-track/1.png",
+    "accentColor": "#A6B69A",
+    "overview": "Developed an AI-based License Plate Recognition (LPR) project as part of the Ari LPR / Fast Track initiative. The project explored computer vision technology for automatic vehicle identification and streamlined access processes. The solution demonstrated the potential of AI-driven automation in real-world applications and received Second Place at the national level in ARID Hackathon 2023.",
+    "highlights": [
+      "License Plate Recognition",
+      "Computer Vision",
+      "AI-powered Recognition",
+      "Smart Automation",
+      "National Hackathon Award"
+    ],
+    "galleryImages": [
+      "/projects/ari-lpr-fast-track/2.png",
+      "/projects/ari-lpr-fast-track/3.png",
+      "/projects/ari-lpr-fast-track/4.png",
+      "/projects/ari-lpr-fast-track/5.png",
+      "/projects/ari-lpr-fast-track/6.png",
+      "/projects/ari-lpr-fast-track/7.png",
+      "/projects/ari-lpr-fast-track/8.png",
+      "/projects/ari-lpr-fast-track/9.png"
+    ],
+    "githubUrl": "https://github.com/Meow-nah-ngo/LPR"
   }
 ]
