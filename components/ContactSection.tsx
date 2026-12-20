@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const CONTACT_DATA = {
-  email: "thitaree.lumsan@gmail.com",
+  email: "thitaree1811@gmail.com",
   cvUrl: "/PDF/Resume.pdf",
   polaroidImage: "/desk-polaroid.png",
   socials: [

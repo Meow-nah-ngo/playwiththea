@@ -6,18 +6,24 @@ import InteractiveAvatar from "@/components/avatar/InteractiveAvatar";
 import ProfileSection from "@/components/ProfileSection";
 import ProjectSection from "@/components/ProjectSection";
 import ContactSection from "@/components/ContactSection";
+import WandSparkleLink from "@/components/ui/WandSparkleLink";
 
 const GREETINGS = [
   "Hello!",
-  "Check my CV!",
+  "View CV!",
+  "Tap the title!",
   "สวัสดี!",
-  "ดู CV สิ!",        
+  "ดู CV สิ!",
+  "ลองกดด้านบนสิ!",
   "こんにちは!",
-  "履歴書を見てね！",     
+  "履歴書を見る",
+  "上を押してみて！",
   "你好!",
-  "看我的简历！",      
+  "查看简历",
+  "点一下上面！",
   "안녕하세요!",
-  "이력서 봐주세요!",     
+  "이력서 보기",
+  "위 눌러보세요!",
 ];
 
 export default function Home() {
@@ -58,9 +64,12 @@ export default function Home() {
       <main className="flex flex-col items-center justify-center w-full max-w-7xl flex-1 px-4 sm:px-6 text-center mt-2 mb-4">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-neutral-900 leading-tight">
           Welcome to{" "}
-          <span className="text-primary font-playfair font-medium italic">
+          <WandSparkleLink
+            href="/playground"
+            className="font-playfair font-medium italic text-primary"
+          >
             playwiththea!
-          </span>
+          </WandSparkleLink>
         </h1>
 
         <div className="w-full my-1">
@@ -70,7 +79,6 @@ export default function Home() {
         <ProjectSection />
         <ContactSection />
       </main>
-        
     </div>
   );
 }
