@@ -1,1 +1,148 @@
-[]
+[
+  {
+    "id": "animal-spotting-collection",
+    "folderId": "fullstack",
+    "title": "Animal Spotting Collection",
+    "year": "2026",
+    "role": "Full-stack Developer & UI Designer",
+    "summary": "An interactive animal spotting map and collection web app enhanced with a unified UI/UX design system, full mobile responsiveness, and cloud-based full-stack deployment.",
+    "tags": [
+      "Next.js",
+      "Tailwind CSS",
+      "Prisma",
+      "Leaflet Maps"
+    ],
+    "coverImage": "/projects/animal-spotting-collection/1.png",
+    "accentColor": "#536E50",
+    "overview": "Animal Spotting Collection is a forked and enhanced version of the original team project (Kittikav1n, tungtungnumjala), focused on elevating user experience and responsiveness across all screen sizes. On the frontend, built with Next.js (App Router), TypeScript, Tailwind CSS, and shadcn/ui, I standardized the design system across Profile, Change Password, and Collection views, refined the mobile bottom navigation, and implemented a draggable MobileSpotDrawer with snap levels (Peek / Half / Full) for smoother mobile interaction. On the backend and database side, I migrated the MySQL database to TiDB Cloud using Express.js and Prisma ORM, supported media uploads via presigned URLs on Cloudflare R2, and decoupled production deployment across Vercel (Frontend) and Render (Backend).",
+    "highlights": [
+      "Standardized UI/UX and design system across Profile, Change Password, and Collection views",
+      "Built full mobile responsiveness with compact bottom navigation and safe-area insets",
+      "Enhanced draggable MobileSpotDrawer with Peek, Half, and Full snap levels",
+      "Developed Collection page with My Spots and Saved tabs, edit/delete flows, and photo viewer",
+      "Migrated MySQL database to TiDB Cloud with Prisma ORM and configured CORS and environment variables",
+      "Deployed decoupled full-stack architecture on Vercel, Render, and Cloudflare R2"
+    ],
+    "liveUrl": "https://animal-spotting-collection.vercel.app/",
+    "githubUrl": "https://github.com/Meow-nah-ngo/ANIMAL-SPOTTING-COLLECTION"
+  },
+  {
+    "id": "rada-sync",
+    "folderId": "uxui",
+    "title": "RADA Sync Platform",
+    "year": "2026",
+    "role": "Product UX/UI Designer",
+    "summary": "A digital platform focused on streamlining workflows and improving user experiences through thoughtful interface design and system analysis.",
+    "tags": [
+      "UX/UI Design",
+      "Product Design",
+      "Figma"
+    ],
+    "coverImage": "/projects/rada-sync/1.png",
+    "accentColor": "#93A3BC",
+    "overview": "Worked on product development at ATTRA Inter Group, contributing to UX/UI design and system analysis for the RADA Sync platform. Focused on understanding user requirements, translating business needs into system workflows, and designing intuitive interfaces to improve usability and operational efficiency.",
+    "highlights": [
+      "User Research & Requirement Analysis",
+      "UX/UI Design",
+      "System Workflow Design",
+      "Product Planning",
+      "Cross-functional Collaboration"
+    ],
+    "galleryImages": [
+      "/projects/rada-sync/2.png",
+      "/projects/rada-sync/3.png",
+      "/projects/rada-sync/4.png",
+      "/projects/rada-sync/5.png",
+      "/projects/rada-sync/6.png",
+      "/projects/rada-sync/7.png",
+      "/projects/rada-sync/8.png",
+      "/projects/rada-sync/9.png",
+      "/projects/rada-sync/10.png"
+    ]
+  },
+  {
+    "id": "adaptive-learning-chatbot",
+    "folderId": "aidata",
+    "title": "Adaptive Learning PlanPy Bot",
+    "year": "2024",
+    "role": "Software Engineering Intern",
+    "summary": "An AI-powered learning chatbot designed to deliver adaptive educational experiences through large language models.",
+    "tags": [
+      "AI",
+      "Typhoon",
+      "Chatbot",
+      "Software Engineering"
+    ],
+    "coverImage": "/projects/adaptive-learning-chatbot/1.png",
+    "accentColor": "#8D9CC5",
+    "overview": "Contributed to the development of an adaptive learning chatbot during a Software Engineering internship at NECTEC. The project explored the application of Large Language Models (LLMs) in education, focusing on creating interactive learning experiences that adapt to learners' knowledge levels and responses.",
+    "highlights": [
+      "LLM Integration",
+      "Adaptive Learning Experience",
+      "Conversational AI",
+      "Educational Technology"
+    ],
+    "galleryImages": [
+      "/projects/adaptive-learning-chatbot/2.png",
+      "/projects/adaptive-learning-chatbot/3.png"
+    ],
+    "githubUrl": "https://github.com/Runnies23/Nectec_Intern"
+  },
+  {
+    "id": "overtime-analysis",
+    "folderId": "aidata",
+    "title": "Overtime Analysis Dashboard",
+    "year": "2025",
+    "role": "Data Analyst & SQL Developer",
+    "summary": "A data analysis project that transforms over one million overtime records into actionable insights through SQL and real-time dashboard visualization.",
+    "tags": [
+      "SQL",
+      "Data Analytics",
+      "Database Management",
+      "Dashboard",
+      "Data Visualization"
+    ],
+    "coverImage": "/projects/overtime-analysis/1.png",
+    "accentColor": "#78A99A",
+    "overview": "Developed an individual overtime analysis project using SQL to process and analyze more than one million records. Designed data queries and analytical logic to identify overtime patterns and transform raw data into meaningful insights. Integrated the analysis with a real-time dashboard to make information easier to monitor and interpret.",
+    "highlights": [
+      "1M+ Records Analysis",
+      "SQL Query Optimization",
+      "Data Analysis",
+      "Real-time Dashboard",
+      "Data Visualization"
+    ],
+    "galleryImages": [
+      "/projects/overtime-analysis/2.png",
+      "/projects/overtime-analysis/3.png"
+    ]
+  },
+  {
+    "id": "hris-portal",
+    "folderId": "uxui",
+    "title": "HRIS & HR Portal",
+    "year": "2025",
+    "role": "HRIS Developer & System Support",
+    "summary": "An internal HR portal designed to support employee pre-boarding and onboarding processes through a centralized digital workflow.",
+    "tags": [
+      "HRIS",
+      "Web Application",
+      "Workflow Management",
+      "System Support"
+    ],
+    "coverImage": "/projects/hris-portal/1.png",
+    "accentColor": "#B5A0C9",
+    "overview": "Worked with the HRIS team at INTEQC Global, contributing to the company's HR Portal and employee onboarding processes. Participated in pre-boarding activities and supported the full onboarding workflow, working with both user-facing and administrative functions to improve the employee experience and internal operations.",
+    "highlights": [
+      "Pre-boarding Workflow",
+      "Employee Onboarding",
+      "HR Portal",
+      "User & Admin Support",
+      "Internal Process Improvement"
+    ],
+    "galleryImages": [
+      "/projects/hris-portal/2.png",
+      "/projects/hris-portal/3.png"
+    ]
+  }
+]
